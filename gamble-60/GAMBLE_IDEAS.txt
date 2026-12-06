@@ -1,0 +1,23 @@
+Credit: JsMicah, Liljz, Treestumping
+
+BE NICER TO THE PLAYER
+
+TO-DO:
+	SETTINGS
+		Audio settings and stuff,	
+	Scene Loader, Ambient noises, SFX spam, Export for UIDs(?), 
+	screen shake
+	
+	GET MENU STYLE OUT OF WAY, MENUS, SETTINGS, INPUT MAPS, ASPECT RATIO(?)
+	CONCEPT ART
+	
+	Rolling animation > higher the velocity the faster the animation
+	Input timer (so u dont spam)
+	
+	Sound adjust still kinda not perfect since if u adjust from different places
+	the ticks will be off
+	
+Afterthought:
+	Fullscreen
+	Placeholder sprite option
+	Low pass filter on music when u pause

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://di2fj6ii1p8ds"]
+
+[ext_resource type="Script" uid="uid://b6mkcn83jdcbg" path="res://Scripts/UI/dev_ui.gd" id="1_fcx12"]
+
+[node name="Dev_UI" type="Control" unique_id=699496037]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fcx12")
+
+[node name="FPS" type="Label" parent="." unique_id=2127639174]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "FPS: "
+
+[node name="Time" type="Label" parent="." unique_id=1193753828]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 40.0
+offset_bottom = 47.0
+text = "Time: "
+
+[node name="Dogs" type="Label" parent="." unique_id=543356321]
+layout_mode = 0
+offset_top = 48.0
+offset_right = 93.0
+offset_bottom = 71.0
+text = "Dogs found: "

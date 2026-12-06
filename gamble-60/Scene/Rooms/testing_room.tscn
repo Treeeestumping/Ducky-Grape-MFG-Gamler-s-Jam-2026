@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dphhn2gyihk7l"]
+
+[ext_resource type="Texture2D" uid="uid://cjn3r0neagm5x" path="res://Art/Placeholder/2026_07_03_0sb_Kleki.png" id="1_pn1kh"]
+[ext_resource type="PackedScene" uid="uid://di2fj6ii1p8ds" path="res://Scene/UI/dev_ui.tscn" id="2_nwakk"]
+[ext_resource type="PackedScene" uid="uid://ce5rblj18pthh" path="res://Scene/Elements/pinball_machine.tscn" id="3_xoorh"]
+[ext_resource type="PackedScene" uid="uid://cfsk0lvgp0rc4" path="res://Scene/Dinglesnorf/dinglesnorf.tscn" id="4_f0nq6"]
+
+[node name="Testing_Room" type="Node2D" unique_id=641585228]
+
+[node name="BG" type="Sprite2D" parent="." unique_id=950091068]
+modulate = Color(0.6789437, 0.6789437, 0.6789437, 1)
+self_modulate = Color(0.9690915, 0.9442614, 0.947324, 1)
+z_index = -20
+position = Vector2(544, 320)
+scale = Vector2(1.2159817, 0.9021164)
+texture = ExtResource("1_pn1kh")
+metadata/_edit_lock_ = true
+
+[node name="Dev_UI" parent="." unique_id=699496037 instance=ExtResource("2_nwakk")]
+
+[node name="Pinball_Machine" parent="." unique_id=1052618954 instance=ExtResource("3_xoorh")]
+
+[node name="Dinglesnorf" parent="." unique_id=626294441 instance=ExtResource("4_f0nq6")]
+position = Vector2(512, 272)
+show_velocity = true

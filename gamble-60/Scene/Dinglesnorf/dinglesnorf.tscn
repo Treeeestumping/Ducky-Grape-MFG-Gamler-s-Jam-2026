@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cfsk0lvgp0rc4"]
+
+[ext_resource type="Script" uid="uid://c0re7ow1st04y" path="res://Scripts/Elements/Dinglesnorf/dinglesnorf.gd" id="1_6me11"]
+[ext_resource type="Texture2D" uid="uid://c4xpg0k3w0ujg" path="res://Art/Placeholder/32BITPLACEHOLDER_4.png" id="2_6me11"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oj147"]
+bounce = 0.85
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uyvge"]
+radius = 14.035668
+
+[node name="Dinglesnorf" type="RigidBody2D" unique_id=626294441]
+physics_material_override = SubResource("PhysicsMaterial_oj147")
+script = ExtResource("1_6me11")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=411978342]
+texture = ExtResource("2_6me11")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=26066290]
+shape = SubResource("CircleShape2D_uyvge")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1125724749]
+z_index = -1
+texture = ExtResource("2_6me11")
+lifetime = 0.18000000000000002
+gravity = Vector2(0, 0)
+color = Color(1, 1, 1, 0.18039216)

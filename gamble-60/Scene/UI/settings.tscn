@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://dl6chrjnw20aq"]
+
+[ext_resource type="Theme" uid="uid://duaetrokh1l6g" path="res://Art/Technical/Styles/mainUI.tres" id="1_jdbrq"]
+[ext_resource type="Script" uid="uid://c5e26wqag7vcq" path="res://Scripts/UI/settings.gd" id="1_wr2x6"]
+[ext_resource type="Script" uid="uid://dno7vspl26nly" path="res://Scripts/UI/Soundadjusts/sfx_adjust.gd" id="2_adosp"]
+
+[node name="Settings" type="Control" unique_id=109903308]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wr2x6")
+
+[node name="Panel" type="Panel" parent="." unique_id=1095859244]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.514
+anchor_top = 0.49400002
+anchor_right = 0.514
+anchor_bottom = 0.49400002
+offset_left = -248.12799
+offset_top = -280.112
+offset_right = 215.87201
+offset_bottom = 287.888
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_jdbrq")
+
+[node name="Title" type="Label" parent="Panel" unique_id=992031155]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 24.0
+offset_right = 344.0
+offset_bottom = 76.0
+text = "Settings"
+
+[node name="Back" type="Button" parent="Panel" unique_id=1413475009]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -136.0
+offset_top = 140.0
+offset_right = 136.0
+offset_bottom = 212.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"
+
+[node name="Sound" type="Panel" parent="Panel" unique_id=1938855338]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 88.0
+offset_right = 440.0
+offset_bottom = 296.0
+
+[node name="SfxText" type="Label" parent="Panel/Sound" unique_id=1471755178]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 216.0
+offset_bottom = 60.0
+text = "SFXs:"
+
+[node name="MusicText" type="Label" parent="Panel/Sound" unique_id=1429313068]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 96.0
+offset_right = 216.0
+offset_bottom = 148.0
+text = "Music:"
+
+[node name="SFX_Adjust" type="HSlider" parent="Panel/Sound" unique_id=1767423657]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 72.0
+offset_right = 400.0
+offset_bottom = 88.0
+max_value = 1.0
+step = 0.05
+value = 0.8
+tick_count = 1
+script = ExtResource("2_adosp")
+audio_bus_name = "SFX"
+
+[node name="Music_Adjust" type="HSlider" parent="Panel/Sound" unique_id=267001721]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 160.0
+offset_right = 400.0
+offset_bottom = 176.0
+max_value = 1.0
+step = 0.05
+value = 0.8
+tick_count = 1
+script = ExtResource("2_adosp")
+audio_bus_name = "Music"
+
+[connection signal="pressed" from="Panel/Back" to="." method="_on_back_pressed"]
+[connection signal="value_changed" from="Panel/Sound/SFX_Adjust" to="Panel/Sound/SFX_Adjust" method="_on_value_changed"]
+[connection signal="value_changed" from="Panel/Sound/Music_Adjust" to="Panel/Sound/Music_Adjust" method="_on_value_changed"]
