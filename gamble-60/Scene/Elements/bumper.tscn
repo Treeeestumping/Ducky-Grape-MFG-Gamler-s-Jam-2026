@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b5cw4r51wy2n8"]
+
+[ext_resource type="Texture2D" uid="uid://bivlxrhxp3fc0" path="res://Art/Placeholder/32BITPLACEHOLDER_3.png" id="1_7gnvu"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6me11"]
+bounce = 11.9
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uyvge"]
+radius = 16.0
+
+[node name="bumper" type="StaticBody2D" unique_id=1768522269]
+physics_material_override = SubResource("PhysicsMaterial_6me11")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=156304881]
+texture = ExtResource("1_7gnvu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1001069978]
+shape = SubResource("CircleShape2D_uyvge")
+
+[node name="SFX" type="Node" parent="." unique_id=2087245020]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SFX" unique_id=36868348]

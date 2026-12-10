@@ -21,5 +21,5 @@ metadata/_edit_lock_ = true
 [node name="Pinball_Machine" parent="." unique_id=1052618954 instance=ExtResource("3_xoorh")]
 
 [node name="Dinglesnorf" parent="." unique_id=626294441 instance=ExtResource("4_f0nq6")]
-position = Vector2(512, 272)
-show_velocity = true
+position = Vector2(488, 240)
+max_contacts_reported = 2000

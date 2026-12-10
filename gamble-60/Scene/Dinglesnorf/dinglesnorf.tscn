@@ -2,19 +2,40 @@
 
 [ext_resource type="Script" uid="uid://c0re7ow1st04y" path="res://Scripts/Elements/Dinglesnorf/dinglesnorf.gd" id="1_6me11"]
 [ext_resource type="Texture2D" uid="uid://c4xpg0k3w0ujg" path="res://Art/Placeholder/32BITPLACEHOLDER_4.png" id="2_6me11"]
+[ext_resource type="Texture2D" uid="uid://bupydms8nlihs" path="res://Art/full_sprite_sheet.png" id="2_bfkfc"]
+[ext_resource type="AudioStream" uid="uid://xi33yggtw8xp" path="res://NoisesSFXs/Placeholder/iedurodrigues-duck-quack-112941.mp3" id="3_5la1m"]
+[ext_resource type="AudioStream" uid="uid://dklmrig2ke7aw" path="res://NoisesSFXs/Placeholder/DashSFX.wav" id="4_67ma2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oj147"]
 bounce = 0.85
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a0oj2"]
+atlas = ExtResource("2_bfkfc")
+region = Rect2(224, 580, 112, 116)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uyvge"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a0oj2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uyvge"]
 radius = 14.035668
 
 [node name="Dinglesnorf" type="RigidBody2D" unique_id=626294441]
 physics_material_override = SubResource("PhysicsMaterial_oj147")
+contact_monitor = true
+max_contacts_reported = 1000
 script = ExtResource("1_6me11")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=411978342]
-texture = ExtResource("2_6me11")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1680779876]
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_uyvge")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=26066290]
 shape = SubResource("CircleShape2D_uyvge")
@@ -25,3 +46,14 @@ texture = ExtResource("2_6me11")
 lifetime = 0.18000000000000002
 gravity = Vector2(0, 0)
 color = Color(1, 1, 1, 0.18039216)
+
+[node name="SFX" type="Node" parent="." unique_id=1446204525]
+
+[node name="Bump" type="AudioStreamPlayer" parent="SFX" unique_id=627039529]
+stream = ExtResource("3_5la1m")
+
+[node name="Hit" type="AudioStreamPlayer" parent="SFX" unique_id=400302658]
+stream = ExtResource("4_67ma2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

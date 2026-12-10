@@ -16,8 +16,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			move(i)
 	if event.is_action_pressed("left_arm"):
 		$Animation.play("left_arm_up")
+		$SFX/Activate.play()
 	if event.is_action_pressed("right_arm"):
 		$Animation.play("right_arm_up")
+		$SFX/Activate.play()
 		pass
 
 func move(i):

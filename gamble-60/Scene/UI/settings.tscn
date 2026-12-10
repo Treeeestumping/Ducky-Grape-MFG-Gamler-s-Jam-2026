@@ -28,6 +28,29 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_jdbrq")
 
+[node name="Fullscreen" type="Label" parent="Panel" unique_id=1607877983]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 320.0
+offset_right = 232.0
+offset_bottom = 372.0
+text = "Fullscreen:"
+
+[node name="Back" type="Button" parent="Panel/Fullscreen" unique_id=1472126074]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 116.0
+offset_top = -34.0
+offset_right = 308.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Switc lol"
+
 [node name="Title" type="Label" parent="Panel" unique_id=992031155]
 layout_mode = 0
 offset_left = 144.0

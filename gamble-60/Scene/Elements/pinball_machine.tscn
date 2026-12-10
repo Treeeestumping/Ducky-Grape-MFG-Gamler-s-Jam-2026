@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://ce5rblj18pthh"]
 
 [ext_resource type="Texture2D" uid="uid://dechb4q7e5317" path="res://Art/Placeholder/32BITPLACEHOLDER_2.png" id="1_06sy6"]
+[ext_resource type="PackedScene" uid="uid://b5cw4r51wy2n8" path="res://Scene/Elements/bumper.tscn" id="1_rc5x6"]
 [ext_resource type="Script" uid="uid://c0xxt3s1jx2rq" path="res://Scripts/Elements/PinballMachine/arms.gd" id="2_oj147"]
+[ext_resource type="AudioStream" uid="uid://3fsrjpindkqj" path="res://NoisesSFXs/Placeholder/ExtraJumpSFX.wav" id="4_rjp38"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_lytke"]
 a = Vector2(-40, 48)
@@ -13,7 +15,6 @@ b = Vector2(-8, 40)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oj147"]
 friction = 0.0
-bounce = 1.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uyvge"]
 size = Vector2(136, 32)
@@ -74,6 +75,9 @@ _data = {
 
 [node name="Pinball_Machine" type="Node2D" unique_id=1052618954]
 
+[node name="Bumper2" parent="." unique_id=1768522269 instance=ExtResource("1_rc5x6")]
+position = Vector2(640, 384)
+
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=710618878]
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=2028313065]
@@ -96,7 +100,7 @@ shape = SubResource("SegmentShape2D_uyvge")
 [node name="Arms" type="Node2D" parent="." unique_id=1971652489]
 script = ExtResource("2_oj147")
 
-[node name="RightArm" type="StaticBody2D" parent="Arms" unique_id=1755924456]
+[node name="RightArm" type="StaticBody2D" parent="Arms" unique_id=1755924456 groups=["pin_ball_arm"]]
 position = Vector2(704, 544)
 rotation = -0.5497787
 physics_material_override = SubResource("PhysicsMaterial_oj147")
@@ -110,7 +114,7 @@ texture = ExtResource("1_06sy6")
 position = Vector2(-51.99994, 0)
 shape = SubResource("RectangleShape2D_uyvge")
 
-[node name="LeftArm" type="StaticBody2D" parent="Arms" unique_id=1160625787]
+[node name="LeftArm" type="StaticBody2D" parent="Arms" unique_id=1160625787 groups=["pin_ball_arm"]]
 position = Vector2(448, 543.99994)
 rotation = 0.5497787
 physics_material_override = SubResource("PhysicsMaterial_oj147")
@@ -128,3 +132,9 @@ shape = SubResource("RectangleShape2D_uyvge")
 libraries/ = SubResource("AnimationLibrary_rc5x6")
 
 [node name="SFX" type="Node" parent="Arms" unique_id=1878674867]
+
+[node name="Activate" type="AudioStreamPlayer" parent="Arms/SFX" unique_id=631751471]
+stream = ExtResource("4_rjp38")
+
+[node name="Bumper" parent="." unique_id=176459308 instance=ExtResource("1_rc5x6")]
+position = Vector2(512, 384)

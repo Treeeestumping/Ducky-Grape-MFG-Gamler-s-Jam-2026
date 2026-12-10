@@ -10,6 +10,7 @@ TO-DO:
 	
 	GET MENU STYLE OUT OF WAY, MENUS, SETTINGS, INPUT MAPS, ASPECT RATIO(?)
 	CONCEPT ART
+	sfx variation 
 	
 	Rolling animation > higher the velocity the faster the animation
 	Input timer (so u dont spam)
