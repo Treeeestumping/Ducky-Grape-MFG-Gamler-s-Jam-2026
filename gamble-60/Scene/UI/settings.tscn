@@ -36,7 +36,7 @@ offset_right = 232.0
 offset_bottom = 372.0
 text = "Fullscreen:"
 
-[node name="Back" type="Button" parent="Panel/Fullscreen" unique_id=1472126074]
+[node name="Fullscreen" type="Button" parent="Panel/Fullscreen" unique_id=1472126074]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -123,6 +123,7 @@ tick_count = 1
 script = ExtResource("2_adosp")
 audio_bus_name = "Music"
 
+[connection signal="pressed" from="Panel/Fullscreen/Fullscreen" to="." method="_on_fullscreen_pressed"]
 [connection signal="pressed" from="Panel/Back" to="." method="_on_back_pressed"]
 [connection signal="value_changed" from="Panel/Sound/SFX_Adjust" to="Panel/Sound/SFX_Adjust" method="_on_value_changed"]
 [connection signal="value_changed" from="Panel/Sound/Music_Adjust" to="Panel/Sound/Music_Adjust" method="_on_value_changed"]

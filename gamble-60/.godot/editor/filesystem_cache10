@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1797110199
+::res://::1797114642
 default_bus_layout.tres::AudioBusLayout::8135267341555995764::1796754789::0::1::::<><><>0<>0<><>::
 GAMBLE_IDEAS.txt::TextFile::-1::1797054052::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::4862090240256679205::1796754789::1796754820::1::::<><><>0<>0<>1299461f07f804b2852235b09c779866<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
@@ -18,8 +18,8 @@ PixelOperator8-Bold.ttf::FontFile::1187109094928418249::1796754789::1796754820::
 PixelOperator8.ttf::FontFile::7321506096260169675::1796754789::1796754820::1::::<><><>0<>0<>788f42c0ef517b7393f1eb7904664248<>res://.godot/imported/PixelOperator8.ttf-9a40202bd74553a9ac4787b365f09ce9.fontdata::
 SourGummy-Italic-VariableFont_wdth,wght.ttf::FontFile::1431158390208352911::1796754789::1796754820::1::::<><><>0<>0<>b36b559588062014e4c46d04c9170754<>res://.godot/imported/SourGummy-Italic-VariableFont_wdth,wght.ttf-b6d971821d56399c924f3184f870389f.fontdata::
 SourGummy-VariableFont_wdth,wght.ttf::FontFile::8051432124452764853::1796754789::1796754820::1::::<><><>0<>0<>0b4cb5f697c43de5857ee248bad8a983<>res://.godot/imported/SourGummy-VariableFont_wdth,wght.ttf-fcb4f96eb44688d478a4399e14bb41ff.fontdata::
-::res://Art/Technical/Styles/::1797053878
-mainUI.tres::Theme::8563316636884168272::1797053878::0::1::::<><><>0<>0<><>::uid://dmyf573soj10t::::res://Art/Technical/Fonts/SourGummy-VariableFont_wdth,wght.ttf<>uid://c5rst6qdgnk7t::::res://Art/Technical/Styles/Styleboxes/button.tres<>uid://jsdf7stelmk4::::res://Art/Technical/Styles/Styleboxes/style_box_flat.tres<>uid://uni7733r5tyt::::res://Art/Technical/Fonts/SourGummy-Italic-VariableFont_wdth,wght.ttf<>uid://c4xpg0k3w0ujg::::res://Art/Placeholder/32BITPLACEHOLDER_4.png
+::res://Art/Technical/Styles/::1797086927
+mainUI.tres::Theme::8563316636884168272::1797086927::0::1::::<><><>0<>0<><>::uid://dmyf573soj10t::::res://Art/Technical/Fonts/SourGummy-VariableFont_wdth,wght.ttf<>uid://c5rst6qdgnk7t::::res://Art/Technical/Styles/Styleboxes/button.tres<>uid://jsdf7stelmk4::::res://Art/Technical/Styles/Styleboxes/style_box_flat.tres<>uid://uni7733r5tyt::::res://Art/Technical/Fonts/SourGummy-Italic-VariableFont_wdth,wght.ttf<>uid://c4xpg0k3w0ujg::::res://Art/Placeholder/32BITPLACEHOLDER_4.png
 ::res://Art/Technical/Styles/Styleboxes/::1796754789
 button.tres::StyleBoxFlat::6914729587385752227::1796754789::0::1::::<><><>0<>0<><>::
 style_box_flat.tres::StyleBoxFlat::669051181685940377::1796754789::0::1::::<><><>0<>0<><>::
@@ -37,18 +37,18 @@ loading_screen.tscn::PackedScene::4209216441952313140::1796754789::0::1::::<><><
 ::res://Scene/Dinglesnorf/::1797044427
 collision_shape_2d.gd::GDScript::704563471500253589::1797044327::0::1::::<>CollisionShape2D<><>0<>0<><>::
 dinglesnorf.tscn::PackedScene::5161596810416131293::1797044427::0::1::::<><><>0<>0<><>::uid://c0re7ow1st04y::::res://Scripts/Elements/Dinglesnorf/dinglesnorf.gd<>uid://c4xpg0k3w0ujg::::res://Art/Placeholder/32BITPLACEHOLDER_4.png<>uid://kbkb7nr6uurt::::res://Scene/Dinglesnorf/collision_shape_2d.gd<>uid://bupydms8nlihs::::res://Art/full_sprite_sheet.png<>uid://xi33yggtw8xp::::res://NoisesSFXs/Placeholder/iedurodrigues-duck-quack-112941.mp3<>uid://dklmrig2ke7aw::::res://NoisesSFXs/Placeholder/DashSFX.wav
-::res://Scene/Elements/::1797056207
+::res://Scene/Elements/::1797114486
 bumper.tscn::PackedScene::4497603250659076647::1796867977::0::1::::<><><>0<>0<><>::uid://bivlxrhxp3fc0::::res://Art/Placeholder/32BITPLACEHOLDER_3.png
-Pause Menu.tscn::PackedScene::7538413772753805061::1797056207::0::1::::<><><>0<>0<><>::uid://cncmcnuw5bxbn::::res://Scripts/UI/pause_menu_buttons.gd<>uid://duaetrokh1l6g::::res://Art/Technical/Styles/mainUI.tres
+Pause Menu.tscn::PackedScene::7538413772753805061::1797114486::0::1::::<><><>0<>0<><>::uid://duaetrokh1l6g::::res://Art/Technical/Styles/mainUI.tres<>uid://dl6chrjnw20aq::::res://Scene/UI/settings.tscn
 pinball_machine.tscn::PackedScene::5116562642117182921::1797043713::0::1::::<><><>0<>0<><>::uid://dechb4q7e5317::::res://Art/Placeholder/32BITPLACEHOLDER_2.png<>uid://b5cw4r51wy2n8::::res://Scene/Elements/bumper.tscn<>uid://etccbsvtv7so::::res://Scripts/Elements/PinballMachine/flipper.gd<>uid://3fsrjpindkqj::::res://NoisesSFXs/Placeholder/ExtraJumpSFX.wav<>uid://bupydms8nlihs::::res://Art/full_sprite_sheet.png
-::res://Scene/Rooms/::1797056428
+::res://Scene/Rooms/::1797114555
 Test 2.tscn::PackedScene::2690558473708979087::1797015297::0::1::::<><><>0<>0<><>::uid://etccbsvtv7so::::res://Scripts/Elements/PinballMachine/flipper.gd<>uid://bupydms8nlihs::::res://Art/full_sprite_sheet.png
-testing_room.tscn::PackedScene::8226995012699045291::1797056428::0::1::::<><><>0<>0<><>::uid://cjn3r0neagm5x::::res://Art/Placeholder/2026_07_03_0sb_Kleki.png<>uid://di2fj6ii1p8ds::::res://Scene/UI/dev_ui.tscn<>uid://ce5rblj18pthh::::res://Scene/Elements/pinball_machine.tscn<>uid://cfsk0lvgp0rc4::::res://Scene/Dinglesnorf/dinglesnorf.tscn<>uid://dfnwtq6k4v5l6::::res://Scene/Elements/Pause Menu.tscn<>uid://dmwwd33jc4hpn::::res://Scripts/UI/pause_menu.gd
-title_screen.tscn::PackedScene::4167356110561716719::1797055020::0::1::::<><><>0<>0<><>::uid://dmhj6hed75rae::::res://Scripts/UI/title_screen.gd<>uid://cjn3r0neagm5x::::res://Art/Placeholder/2026_07_03_0sb_Kleki.png<>uid://duaetrokh1l6g::::res://Art/Technical/Styles/mainUI.tres<>uid://c4y132iq25drh::::res://Art/Placeholder/Dinglesnorf.png<>uid://d38vsgev81x05::::res://Art/Technical/Fonts/DynaPuff-VariableFont_wdth,wght.ttf<>uid://byqk7tq0d55je::::res://Music/Placeholder/Lolaaa.mp3<>uid://dl6chrjnw20aq::::res://Scene/UI/settings.tscn
-::res://Scene/UI/::1797043286
+testing_room.tscn::PackedScene::8226995012699045291::1797114502::0::1::::<><><>0<>0<><>::uid://cjn3r0neagm5x::::res://Art/Placeholder/2026_07_03_0sb_Kleki.png<>uid://di2fj6ii1p8ds::::res://Scene/UI/dev_ui.tscn<>uid://ce5rblj18pthh::::res://Scene/Elements/pinball_machine.tscn<>uid://cfsk0lvgp0rc4::::res://Scene/Dinglesnorf/dinglesnorf.tscn<>uid://dfnwtq6k4v5l6::::res://Scene/Elements/Pause Menu.tscn<>uid://dmwwd33jc4hpn::::res://Scripts/UI/pause_menu.gd
+title_screen.tscn::PackedScene::4167356110561716719::1797114555::0::1::::<><><>0<>0<><>::uid://dmhj6hed75rae::::res://Scripts/UI/title_screen.gd<>uid://cjn3r0neagm5x::::res://Art/Placeholder/2026_07_03_0sb_Kleki.png<>uid://duaetrokh1l6g::::res://Art/Technical/Styles/mainUI.tres<>uid://c4y132iq25drh::::res://Art/Placeholder/Dinglesnorf.png<>uid://d38vsgev81x05::::res://Art/Technical/Fonts/DynaPuff-VariableFont_wdth,wght.ttf<>uid://byqk7tq0d55je::::res://Music/Placeholder/Lolaaa.mp3<>uid://dl6chrjnw20aq::::res://Scene/UI/settings.tscn
+::res://Scene/UI/::1797113605
 dev_ui.tscn::PackedScene::7776832297633298324::1796754789::0::1::::<><><>0<>0<><>::uid://b6mkcn83jdcbg::::res://Scripts/UI/dev_ui.gd
 Main_Menu.tscn::PackedScene::3935423064670335536::1796754789::0::1::::<><><>0<>0<><>::uid://duaetrokh1l6g::::res://Art/Technical/Styles/mainUI.tres
-settings.tscn::PackedScene::7995469883437721868::1797043286::0::1::::<><><>0<>0<><>::uid://duaetrokh1l6g::::res://Art/Technical/Styles/mainUI.tres<>uid://c5e26wqag7vcq::::res://Scripts/UI/settings.gd<>uid://dno7vspl26nly::::res://Scripts/UI/Soundadjusts/sfx_adjust.gd
+settings.tscn::PackedScene::7995469883437721868::1797113605::0::1::::<><><>0<>0<><>::uid://duaetrokh1l6g::::res://Art/Technical/Styles/mainUI.tres<>uid://c5e26wqag7vcq::::res://Scripts/UI/settings.gd<>uid://dno7vspl26nly::::res://Scripts/UI/Soundadjusts/sfx_adjust.gd
 ::res://Scripts/::1796754789
 scene_loader.gd::GDScript::6541117694856787360::1796754789::0::1::::<>Node<><>0<>0<><>::
 ::res://Scripts/Elements/::1796754789
@@ -60,11 +60,10 @@ bumper.gd::GDScript::124312258703166939::1796867977::0::1::::<>StaticBody2D<><>0
 flipper.gd::GDScript::320103638762834922::1797016204::0::1::::<>Node2D<><>0<>0<><>::
 ::res://Scripts/Mech/::1797040833
 loading_screen.gd::GDScript::7442819903393574185::1797040833::0::1::::<>CanvasLayer<><>0<>0<><>::
-::res://Scripts/UI/::1797056427
+::res://Scripts/UI/::1797114502
 dev_ui.gd::GDScript::4587658846102733464::1796754789::0::1::::<>Control<><>0<>0<><>::
-pause_menu.gd::GDScript::8048287130868651343::1797056427::0::1::::<>Control<><>0<>0<><>::
-pause_menu_buttons.gd::GDScript::5690157980429125555::1797056207::0::1::::<>Control<><>0<>0<><>::
-settings.gd::GDScript::6888460086199032968::1796754789::0::1::::<>Control<><>0<>0<><>::
+pause_menu.gd::GDScript::8048287130868651343::1797114502::0::1::::<>Control<><>0<>0<><>::
+settings.gd::GDScript::6888460086199032968::1797114437::0::1::::<>Control<><>0<>0<><>::
 title_screen.gd::GDScript::8016581005582996632::1797054272::0::1::::<>Node2D<><>0<>0<><>::
 ::res://Scripts/UI/Soundadjusts/::1796754789
 sfx_adjust.gd::GDScript::8102599721500564106::1796754789::0::1::::<>HSlider<><>0<>0<><>::

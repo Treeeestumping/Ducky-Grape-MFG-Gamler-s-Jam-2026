@@ -1,0 +1,4 @@
+res://Scene/Rooms/title_screen.tscn
+res://Art/Technical/Styles/mainUI.tres
+res://Scripts/UI/settings.gd
+res://Scene/UI/settings.tscn

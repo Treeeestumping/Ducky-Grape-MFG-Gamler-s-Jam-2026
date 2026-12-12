@@ -1,28 +1,23 @@
 [gd_scene format=3 uid="uid://dfnwtq6k4v5l6"]
 
-[ext_resource type="Script" uid="uid://cncmcnuw5bxbn" path="res://Scripts/UI/pause_menu_buttons.gd" id="1_6minq"]
 [ext_resource type="Theme" uid="uid://duaetrokh1l6g" path="res://Art/Technical/Styles/mainUI.tres" id="1_rvlok"]
-
-[sub_resource type="GDScript" id="GDScript_d2kmk"]
-script/source = "extends Panel
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-func _process(delta: float) -> void:
-	pass
-"
+[ext_resource type="PackedScene" uid="uid://dl6chrjnw20aq" path="res://Scene/UI/settings.tscn" id="2_8gx2b"]
 
 [node name="Control" type="Control" unique_id=1999322314]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("1_6minq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1087383725]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.4)
 
 [node name="Panel2" type="Panel" parent="." unique_id=231320244]
+process_mode = 3
 z_index = 100
 layout_mode = 0
 offset_left = 392.0
@@ -32,9 +27,9 @@ offset_bottom = 584.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("1_rvlok")
-script = SubResource("GDScript_d2kmk")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=691857228]
+process_mode = 3
 z_index = 101
 layout_mode = 0
 offset_left = 424.0
@@ -66,10 +61,12 @@ text = "Restart"
 layout_mode = 2
 text = "Exit to Title"
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1087383725]
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
-color = Color(0, 0, 0, 0.4)
+[node name="Settings" parent="." unique_id=109903308 instance=ExtResource("2_8gx2b")]
+layout_mode = 1
+offset_left = 560.0
+offset_top = 296.0
+offset_right = 560.0
+offset_bottom = 296.0
 
 [connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings2" to="." method="_on_settings_2_pressed"]
