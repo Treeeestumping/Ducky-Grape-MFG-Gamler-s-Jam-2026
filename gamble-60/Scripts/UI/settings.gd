@@ -5,7 +5,6 @@ func _process(delta: float) -> void:
 
 func _on_back_pressed() -> void:
 	var parent = get_parent()
-	print(parent.name)
 	if parent.name == "Title_Screen":
 		hide()
 	if parent.name == "Pause_Menu":
@@ -16,7 +15,12 @@ func _on_back_pressed() -> void:
 
 
 func _on_fullscreen_pressed() -> void:
-	var mode := DisplayServer.window_get_mode()
+	var mode = DisplayServer.window_get_mode()
 	if mode == 0:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	print(mode)
+	elif mode == 3:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		get_tree().quit()
+	
+	

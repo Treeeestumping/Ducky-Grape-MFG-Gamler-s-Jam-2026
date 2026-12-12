@@ -77,7 +77,7 @@ offset_right = 140.0
 offset_bottom = 140.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Exit to Title"
+text = "Exit"
 
 [node name="Dinglesnorf" type="Sprite2D" parent="." unique_id=1346400961]
 position = Vector2(336, 400)

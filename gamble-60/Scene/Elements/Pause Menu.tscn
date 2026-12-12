@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dfnwtq6k4v5l6"]
 
+[ext_resource type="Script" uid="uid://dmwwd33jc4hpn" path="res://Scripts/UI/pause_menu.gd" id="1_8gx2b"]
 [ext_resource type="Theme" uid="uid://duaetrokh1l6g" path="res://Art/Technical/Styles/mainUI.tres" id="1_rvlok"]
 [ext_resource type="PackedScene" uid="uid://dl6chrjnw20aq" path="res://Scene/UI/settings.tscn" id="2_8gx2b"]
 
@@ -9,6 +10,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_8gx2b")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1087383725]
 layout_mode = 0
@@ -70,3 +72,5 @@ offset_bottom = 296.0
 
 [connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="VBoxContainer/Settings2" to="." method="_on_settings_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit2" to="." method="_on_exit_to_title_pressed"]
