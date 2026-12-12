@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dfnwtq6k4v5l6"]
+
+[ext_resource type="Script" uid="uid://cncmcnuw5bxbn" path="res://Scripts/UI/pause_menu_buttons.gd" id="1_6minq"]
+[ext_resource type="Theme" uid="uid://duaetrokh1l6g" path="res://Art/Technical/Styles/mainUI.tres" id="1_rvlok"]
+
+[sub_resource type="GDScript" id="GDScript_d2kmk"]
+script/source = "extends Panel
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Control" type="Control" unique_id=1999322314]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_6minq")
+
+[node name="Panel2" type="Panel" parent="." unique_id=231320244]
+z_index = 100
+layout_mode = 0
+offset_left = 392.0
+offset_top = 56.0
+offset_right = 736.0
+offset_bottom = 584.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_rvlok")
+script = SubResource("GDScript_d2kmk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=691857228]
+z_index = 101
+layout_mode = 0
+offset_left = 424.0
+offset_top = 64.0
+offset_right = 704.0
+offset_bottom = 576.0
+theme = ExtResource("1_rvlok")
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1831036051]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resume" type="Button" parent="VBoxContainer" unique_id=1875601774]
+layout_mode = 2
+text = "Resume"
+
+[node name="Settings2" type="Button" parent="VBoxContainer" unique_id=451568002]
+layout_mode = 2
+text = "Settings"
+
+[node name="Restart" type="Button" parent="VBoxContainer" unique_id=1410111908]
+layout_mode = 2
+text = "Restart"
+
+[node name="Exit2" type="Button" parent="VBoxContainer" unique_id=1964942904]
+layout_mode = 2
+text = "Exit to Title"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1087383725]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.4)
+
+[connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]

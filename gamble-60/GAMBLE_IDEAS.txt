@@ -8,7 +8,7 @@ TO-DO:
 	Scene Loader, Ambient noises, SFX spam, Export for UIDs(?), 
 	screen shake
 	
-	GET MENU STYLE OUT OF WAY, MENUS, SETTINGS, INPUT MAPS, ASPECT RATIO(?)
+	GET MENU STYLE OUT OF WAY, MENUS, SETTINGS, INPUT MAPS, ASPECT RATIO( Fix stretch and centering? )
 	CONCEPT ART
 	sfx variation 
 	

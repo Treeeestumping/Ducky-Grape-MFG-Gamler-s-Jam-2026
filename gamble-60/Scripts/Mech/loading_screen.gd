@@ -9,7 +9,7 @@ func _ready() -> void:
 	loading_screen_ready.emit()
 	get_tree().paused = false # so if u pause when it happens u dont softlock yay
 	
-func _on_progress_changed(new_value: float) -> void:
+func _on_progress_changed(_new_value: float) -> void:
 	pass
 	
 func _on_load_finished() -> void:

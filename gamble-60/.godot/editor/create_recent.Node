@@ -1,0 +1,11 @@
+ColorRect
+Panel
+VBoxContainer
+Control
+Label
+Sprite2D
+Node2D
+AnimationPlayer
+AnimatedSprite2D
+CollisionShape2D
+RigidBody2D

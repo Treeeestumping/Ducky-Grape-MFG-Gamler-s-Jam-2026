@@ -2,69 +2,28 @@
 
 [ext_resource type="Texture2D" uid="uid://dechb4q7e5317" path="res://Art/Placeholder/32BITPLACEHOLDER_2.png" id="1_06sy6"]
 [ext_resource type="PackedScene" uid="uid://b5cw4r51wy2n8" path="res://Scene/Elements/bumper.tscn" id="1_rc5x6"]
-[ext_resource type="Script" uid="uid://c0xxt3s1jx2rq" path="res://Scripts/Elements/PinballMachine/arms.gd" id="2_oj147"]
+[ext_resource type="Script" uid="uid://etccbsvtv7so" path="res://Scripts/Elements/PinballMachine/flipper.gd" id="3_4fyn1"]
 [ext_resource type="AudioStream" uid="uid://3fsrjpindkqj" path="res://NoisesSFXs/Placeholder/ExtraJumpSFX.wav" id="4_rjp38"]
+[ext_resource type="Texture2D" uid="uid://bupydms8nlihs" path="res://Art/full_sprite_sheet.png" id="5_r3vx5"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_lytke"]
-a = Vector2(-40, 48)
+a = Vector2(-40, 24)
 b = Vector2(88, 64)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_uyvge"]
-a = Vector2(120, 24)
+a = Vector2(120, 0)
 b = Vector2(-8, 40)
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oj147"]
-friction = 0.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uyvge"]
-size = Vector2(136, 32)
 
 [sub_resource type="Animation" id="Animation_rc5x6"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("RightArm:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [-0.5497787]
-}
 
 [sub_resource type="Animation" id="Animation_oj147"]
 resource_name = "left_arm_up"
 length = 0.075
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("LeftArm:rotation")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.075),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.5497787143782138, -0.16580628, 0.5497787143782138]
-}
 
 [sub_resource type="Animation" id="Animation_rjp38"]
 resource_name = "right_arm_up"
 length = 0.075
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("RightArm:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06663456, 0.075),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [-0.5497787, 0.16580627893946132, -0.5497787143782138]
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rc5x6"]
 _data = {
@@ -73,10 +32,21 @@ _data = {
 &"right_arm_up": SubResource("Animation_rjp38")
 }
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4fyn1"]
+friction = 0.0
+bounce = 0.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q31gb"]
+size = Vector2(128, 32)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_r3vx5"]
+friction = 0.0
+bounce = 0.5
+
 [node name="Pinball_Machine" type="Node2D" unique_id=1052618954]
 
 [node name="Bumper2" parent="." unique_id=1768522269 instance=ExtResource("1_rc5x6")]
-position = Vector2(640, 384)
+position = Vector2(640, 320)
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=710618878]
 
@@ -86,8 +56,8 @@ scale = Vector2(16, 0.5)
 texture = ExtResource("1_06sy6")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D2" unique_id=1096677534]
-position = Vector2(424, 288)
-polygon = PackedVector2Array(-104.19879, 286.42703, -104.19879, -225.57297, -120.19879, -225.57297, -120.19879, 334.42703, 423.8012, 334.42703, 423.8012, -225.57297, 407.8012, -225.57297, 407.8012, 318.42703, -104.19879, 318.42703)
+position = Vector2(545.2596, 486.98285)
+polygon = PackedVector2Array(-225.45836, 87.44418, -225.25958, -470.98285, 286.74042, -470.98285, 286.74042, -486.98285, -225.25957, -486.98285, -241.25957, -486.98285, -241.45836, 135.44418, 302.54163, 135.44418, 302.74042, -486.98285, 286.74042, -486.98285, 286.54163, 119.44418, 8.740433, 119.44418, -225.45836, 119.44418)
 
 [node name="A" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1253621612]
 position = Vector2(360, 456)
@@ -98,35 +68,7 @@ position = Vector2(712, 480)
 shape = SubResource("SegmentShape2D_uyvge")
 
 [node name="Arms" type="Node2D" parent="." unique_id=1971652489]
-script = ExtResource("2_oj147")
-
-[node name="RightArm" type="StaticBody2D" parent="Arms" unique_id=1755924456 groups=["pin_ball_arm"]]
-position = Vector2(704, 544)
-rotation = -0.5497787
-physics_material_override = SubResource("PhysicsMaterial_oj147")
-
-[node name="Sprite2D" type="Sprite2D" parent="Arms/RightArm" unique_id=414989643]
-position = Vector2(-51.99992, 0)
-scale = Vector2(4.249999, 1)
-texture = ExtResource("1_06sy6")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Arms/RightArm" unique_id=479798614]
-position = Vector2(-51.99994, 0)
-shape = SubResource("RectangleShape2D_uyvge")
-
-[node name="LeftArm" type="StaticBody2D" parent="Arms" unique_id=1160625787 groups=["pin_ball_arm"]]
-position = Vector2(448, 543.99994)
-rotation = 0.5497787
-physics_material_override = SubResource("PhysicsMaterial_oj147")
-
-[node name="Sprite2D" type="Sprite2D" parent="Arms/LeftArm" unique_id=1413202585]
-position = Vector2(52, 0)
-scale = Vector2(4.25, 1)
-texture = ExtResource("1_06sy6")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Arms/LeftArm" unique_id=725690346]
-position = Vector2(52, 0)
-shape = SubResource("RectangleShape2D_uyvge")
+script = ExtResource("3_4fyn1")
 
 [node name="Animation" type="AnimationPlayer" parent="Arms" unique_id=1739294718]
 libraries/ = SubResource("AnimationLibrary_rc5x6")
@@ -136,5 +78,39 @@ libraries/ = SubResource("AnimationLibrary_rc5x6")
 [node name="Activate" type="AudioStreamPlayer" parent="Arms/SFX" unique_id=631751471]
 stream = ExtResource("4_rjp38")
 
+[node name="flipper" type="RigidBody2D" parent="Arms" unique_id=1661173716]
+position = Vector2(448, 552)
+physics_material_override = SubResource("PhysicsMaterial_4fyn1")
+freeze = true
+freeze_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arms/flipper" unique_id=1610282780]
+position = Vector2(24, 0)
+shape = SubResource("RectangleShape2D_q31gb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Arms/flipper" unique_id=52625073]
+position = Vector2(24, 6.2127447e-06)
+scale = Vector2(0.9696971, 1.1162789)
+texture = ExtResource("5_r3vx5")
+region_enabled = true
+region_rect = Rect2(673, 706, 132, 43)
+
+[node name="flipper2" type="RigidBody2D" parent="Arms" unique_id=1829923354]
+position = Vector2(704, 552)
+physics_material_override = SubResource("PhysicsMaterial_r3vx5")
+freeze = true
+freeze_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arms/flipper2" unique_id=691060049]
+position = Vector2(-23.979996, -0.005996704)
+shape = SubResource("RectangleShape2D_q31gb")
+
+[node name="Sprite2D" type="Sprite2D" parent="Arms/flipper2" unique_id=47794179]
+position = Vector2(-23.979996, -0.0059981206)
+scale = Vector2(-0.97, -1.116)
+texture = ExtResource("5_r3vx5")
+region_enabled = true
+region_rect = Rect2(673, 706, 132, 43)
+
 [node name="Bumper" parent="." unique_id=176459308 instance=ExtResource("1_rc5x6")]
-position = Vector2(512, 384)
+position = Vector2(512, 320)
