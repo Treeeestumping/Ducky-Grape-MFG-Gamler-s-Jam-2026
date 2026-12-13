@@ -4,3 +4,4 @@ extends CharacterBody2D
 
 func _ready() -> void:
 	$Sprite2D/AnimationPlayer.play("grape_idle")
+	

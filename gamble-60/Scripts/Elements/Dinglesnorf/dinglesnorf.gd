@@ -9,6 +9,7 @@ var gravity = self.gravity_scale
 var mouse_over_hitbox = false
 var dragging = false
 var strength
+var i_love_coding
 
 const launchy = 100
 func _ready() -> void:
@@ -18,6 +19,8 @@ func _ready() -> void:
 	$Polygon2D.visible = false
 	self.gravity_scale = 0
 	Megaload.draggable = true
+	
+	i_love_coding = $Sprite2D.transform.get_scale().x
 
 
 	#process_mode = Node.PROCESS_MODE_INHERIT
@@ -63,6 +66,10 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node) -> void:
 #	print(body.name)
+	var tween = create_tween()
+	tween.tween_property($Sprite2D,"scale",Vector2(i_love_coding*0.8,i_love_coding*1.2),0.05)
+	tween.tween_property($Sprite2D,"scale",Vector2(i_love_coding*1.2,i_love_coding*0.8),0.05)
+	tween.tween_property($Sprite2D,"scale",Vector2(i_love_coding*1,i_love_coding*1),0.05)
 
 	if body.name == "Bumper":
 		self.linear_velocity.y += -launchy

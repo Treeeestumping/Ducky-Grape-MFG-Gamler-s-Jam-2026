@@ -2,6 +2,7 @@ extends Control
 
 const THE_grape := preload("res://Scene/Elements/enemy.tscn")
 const THE_lemon := preload("res://Scene/Elements/bumper.tscn")
+const i_love_coding = 0.625 #grape scale base thing um yea
 
 @export var enemies: int = 0
 @export var board_width: float = 512.0
@@ -54,7 +55,7 @@ func spawn_wave(amount: int) -> void:
 func spawn(pos: Vector2) -> void:
 	var grape = THE_grape.instantiate()
 	grape.position = pos
-	grape.health = floor(1 + Megaload.wave / 3)
+	grape.health = floor(1 + Megaload.wave / 3) #SHOULD BE 1 OK 
 	add_child(grape)
 	alive_grapes.append(grape)
 
@@ -76,7 +77,7 @@ func _process(delta: float) -> void:
 		position.y = moved * step_size
 	if count <= 11:
 		needle.rotation = lerp_angle(needle.rotation, deg_to_rad(-120 + count * (255 / 11)), 30 * delta)
-	if position.y >= 290:
+	if position.y >= 320:
 		kill()
 	if Input.is_action_pressed("place_lemon") and (Megaload.damage >= 10):
 		#THE_lemon.instantiate()
@@ -108,8 +109,14 @@ func _process(delta: float) -> void:
 func _on_dinglesnorf_body_entered(body: Node) -> void:
 	if "health" in body:
 		Megaload.damage += 1
-	if "health" in body and not body.is_queued_for_deletion():
+	if "health" in body and not body.is_queued_for_deletion(): #hits grape
 		body.health -= 1
+		
+		var tween = create_tween()
+		tween.tween_property(body.get_child(1),"scale",Vector2(i_love_coding*0.8,i_love_coding*1.2),0.05)
+		tween.tween_property(body.get_child(1),"scale",Vector2(i_love_coding*1.2,i_love_coding*0.8),0.05)
+		tween.tween_property(body.get_child(1),"scale",Vector2(i_love_coding*1,i_love_coding*1),0.05)
+		
 		if body.health <= 0:
 			alive_grapes.erase(body)
 			body.queue_free()

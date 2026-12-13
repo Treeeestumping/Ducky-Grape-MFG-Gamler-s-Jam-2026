@@ -10,5 +10,6 @@ func _process(delta: float) -> void:
 	$FPS.text = "FPS: " + str(Engine.get_frames_per_second())
 	time += delta
 	
-	$Health.text = "Time: " + str(floor(1 + Megaload.wave / 3))
+	$Health.text = "Health: " + str(floor(1 + Megaload.wave / 3))
 	$Wave.text = "Wave: " + str(Megaload.wave)
+	$Hitsw.text = "Points: " + str(Megaload.damage * 10)
