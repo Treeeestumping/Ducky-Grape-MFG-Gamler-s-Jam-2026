@@ -67,8 +67,7 @@ offset_bottom = 1343.0
 texture = ExtResource("5_uwkdn")
 
 [node name="Dinglesnorf" type="Sprite2D" parent="." unique_id=1346400961]
-visible = false
-position = Vector2(336, 400)
+position = Vector2(7, 643)
 rotation = 0.51487213
 texture = ExtResource("3_7jo6w")
 
