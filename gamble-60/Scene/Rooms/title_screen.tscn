@@ -66,10 +66,10 @@ rotation = 0.51487213
 texture = ExtResource("3_7jo6w")
 
 [node name="Button" parent="." unique_id=140660583 instance=ExtResource("8_cbh21")]
-offset_left = 16.0
-offset_top = -96.0
-offset_right = 24.0
-offset_bottom = -88.0
+offset_left = 430.0
+offset_top = 358.0
+offset_right = 438.0
+offset_bottom = 366.0
 metadata/_edit_use_anchors_ = true
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=11934353]

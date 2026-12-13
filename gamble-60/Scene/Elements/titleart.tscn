@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c48tbsi6wik0t"]
 
-[ext_resource type="Texture2D" uid="uid://qkx6b7ldvehe" path="res://Art/Placeholder/duckytitlescreen.png" id="1_2b4d2"]
 [ext_resource type="Script" uid="uid://berdvile47b0c" path="res://Scene/Elements/cardthingy.gd" id="1_f37yg"]
 [ext_resource type="Shader" uid="uid://bfbrns1g2cng4" path="res://Scene/Elements/titleart.gdshader" id="1_ymf8e"]
+[ext_resource type="Texture2D" uid="uid://cwh6m8tfrjk02" path="res://Art/Placeholder/titletext.png" id="3_f37yg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ymf8e"]
 shader = ExtResource("1_ymf8e")
@@ -21,6 +21,10 @@ title_texture = NodePath("TextureRect")
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1687139048]
 material = SubResource("ShaderMaterial_ymf8e")
 layout_mode = 0
-offset_right = 879.4074
-offset_bottom = 848.0
-texture = ExtResource("1_2b4d2")
+offset_left = -286.00003
+offset_top = -431.00003
+offset_right = 213.99997
+offset_bottom = 280.1913
+scale = Vector2(1.065, 1.065)
+texture = ExtResource("3_f37yg")
+stretch_mode = 6
