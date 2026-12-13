@@ -18,6 +18,8 @@
 [ext_resource type="AudioStream" uid="uid://i7tcnjb1wyi2" path="res://NoisesSFXs/SA3_126.wav" id="13_m0l77"]
 [ext_resource type="Texture2D" uid="uid://buebjpaoespgs" path="res://Art/Placeholder/stupidlemon.png" id="13_u243b"]
 [ext_resource type="AudioStream" uid="uid://5icimhrfa7ck" path="res://NoisesSFXs/SA3_223.wav" id="14_m0l77"]
+[ext_resource type="FontFile" uid="uid://dckueu5lqyexn" path="res://Art/Technical/Fonts/PixelOperator8.ttf" id="14_v7vlm"]
+[ext_resource type="FontFile" uid="uid://dmyf573soj10t" path="res://Art/Technical/Fonts/SourGummy-VariableFont_wdth,wght.ttf" id="15_v7vlm"]
 [ext_resource type="FontFile" uid="uid://ckfxig4fhmopu" path="res://Art/Technical/Fonts/Mars Needs Cunnilingus.ttf" id="17_4ggj8"]
 [ext_resource type="Script" uid="uid://bucq5340ky87u" path="res://Scene/Stage/deddd.gd" id="17_xd03s"]
 [ext_resource type="Texture2D" uid="uid://df2vhbpxsjbcr" path="res://Art/Placeholder/dedasadoornob.png" id="18_jw8yr"]
@@ -132,7 +134,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 script = ExtResource("2_ogvul")
-background = 2
+background = 0
 
 [node name="stars" type="TextureRect" parent="Background" unique_id=1954849620]
 visible = false
@@ -351,7 +353,7 @@ script = ExtResource("11_bp5p2")
 enemies = 17
 row_spacing = 90.0
 enemy_width = 64.0
-interval = 1.0
+interval = 0.5
 health = 2.0
 min_enemies = 5
 max_enemies = 12
@@ -367,7 +369,6 @@ scale = Vector2(1.7599996, 1.7599996)
 texture_normal = ExtResource("13_u243b")
 
 [node name="TextEdit" type="TextEdit" parent="TextureButton" unique_id=45178441]
-visible = false
 texture_filter = 1
 texture_repeat = 2
 layout_mode = 0
@@ -375,9 +376,20 @@ offset_left = 9.09091
 offset_top = -24.999989
 offset_right = 123.29547
 offset_bottom = -2.272709
-theme_override_fonts/font = ExtResource("17_4ggj8")
-theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("14_v7vlm")
+theme_override_font_sizes/font_size = 8
+
+[node name="Label" type="Label" parent="TextureButton/TextEdit" unique_id=163024149]
+texture_filter = 1
+texture_repeat = 2
+layout_mode = 0
+offset_right = 113.63638
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("15_v7vlm")
+theme_override_font_sizes/font_size = 14
 text = "Place Lemon (e)"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Speedmeter" parent="." unique_id=455537184 instance=ExtResource("12_u1xmw")]
 offset_left = 1011.0
