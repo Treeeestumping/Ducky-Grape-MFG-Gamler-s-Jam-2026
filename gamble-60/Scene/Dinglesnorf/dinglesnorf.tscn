@@ -1,23 +1,42 @@
 [gd_scene format=3 uid="uid://cfsk0lvgp0rc4"]
 
 [ext_resource type="Script" uid="uid://c0re7ow1st04y" path="res://Scripts/Elements/Dinglesnorf/dinglesnorf.gd" id="1_6me11"]
-[ext_resource type="Texture2D" uid="uid://c4xpg0k3w0ujg" path="res://Art/Placeholder/32BITPLACEHOLDER_4.png" id="2_6me11"]
 [ext_resource type="Script" uid="uid://kbkb7nr6uurt" path="res://Scene/Dinglesnorf/collision_shape_2d.gd" id="2_a0oj2"]
-[ext_resource type="Texture2D" uid="uid://bupydms8nlihs" path="res://Art/Placeholder/full_sprite_sheet.png" id="2_bfkfc"]
 [ext_resource type="AudioStream" uid="uid://xi33yggtw8xp" path="res://NoisesSFXs/Placeholder/iedurodrigues-duck-quack-112941.mp3" id="3_5la1m"]
 [ext_resource type="AudioStream" uid="uid://dklmrig2ke7aw" path="res://NoisesSFXs/Placeholder/DashSFX.wav" id="4_67ma2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oj147"]
-friction = 0.0
+friction = 0.2
 bounce = 0.2
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uyvge"]
 radius = 14.035668
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_67ma2"]
+load_path = "res://.godot/imported/FIXEDSHEET-Sheet.png-2cebcdacffd1a7aafdfe04fd94111a14.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfkfc"]
+atlas = SubResource("CompressedTexture2D_67ma2")
+region = Rect2(0, 1024, 128, 128)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_67ma2"]
+random_pitch = 1.0255041
+streams_count = 1
+stream_0/stream = ExtResource("3_5la1m")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_q411b"]
+random_pitch = 1.0255041
+streams_count = 1
+stream_0/stream = ExtResource("4_67ma2")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a0oj2"]
+load_path = "res://.godot/imported/full_sprite_sheet.png-5903f790407e06b9060f58ba7b8db187.ctex"
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_gwkw4"]
 radius = 24.0
 
 [node name="Dinglesnorf" type="RigidBody2D" unique_id=626294441]
+z_index = 1
 mass = 4.85
 physics_material_override = SubResource("PhysicsMaterial_oj147")
 gravity_scale = 1.35
@@ -36,27 +55,30 @@ shape = SubResource("CircleShape2D_uyvge")
 script = ExtResource("2_a0oj2")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1125724749]
-z_index = -1
-texture = ExtResource("2_6me11")
+texture_filter = 1
+texture_repeat = 2
+texture = SubResource("AtlasTexture_bfkfc")
 lifetime = 0.18000000000000002
 gravity = Vector2(0, 0)
+scale_amount_min = 0.47
+scale_amount_max = 0.47
 color = Color(1, 1, 1, 0.18039216)
 
 [node name="SFX" type="Node" parent="." unique_id=1446204525]
 
 [node name="Bump" type="AudioStreamPlayer" parent="SFX" unique_id=627039529]
-stream = ExtResource("3_5la1m")
+stream = SubResource("AudioStreamRandomizer_67ma2")
 bus = &"SFX"
 
 [node name="Hit" type="AudioStreamPlayer" parent="SFX" unique_id=400302658]
-stream = ExtResource("4_67ma2")
+stream = SubResource("AudioStreamRandomizer_q411b")
 bus = &"SFX"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=959208925]
 texture_filter = 1
 position = Vector2(9.536743e-07, 9.536743e-07)
 scale = Vector2(0.476, 0.476)
-texture = ExtResource("2_bfkfc")
+texture = SubResource("CompressedTexture2D_a0oj2")
 region_enabled = true
 region_rect = Rect2(224, 592, 112, 112)
 

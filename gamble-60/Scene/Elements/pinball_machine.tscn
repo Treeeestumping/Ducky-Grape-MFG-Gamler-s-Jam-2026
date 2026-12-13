@@ -23,6 +23,11 @@ _data = {
 &"right_arm_up": SubResource("Animation_rjp38")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_chmh7"]
+random_pitch = 1.0255041
+streams_count = 1
+stream_0/stream = ExtResource("4_rjp38")
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_4fyn1"]
 friction = 0.0
 bounce = 0.5
@@ -54,7 +59,7 @@ libraries/ = SubResource("AnimationLibrary_rc5x6")
 [node name="SFX" type="Node" parent="Arms" unique_id=1878674867]
 
 [node name="Activate" type="AudioStreamPlayer" parent="Arms/SFX" unique_id=631751471]
-stream = ExtResource("4_rjp38")
+stream = SubResource("AudioStreamRandomizer_chmh7")
 bus = &"SFX"
 
 [node name="flipper" type="RigidBody2D" parent="Arms" unique_id=1661173716]

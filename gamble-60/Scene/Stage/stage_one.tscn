@@ -108,6 +108,16 @@ region = Rect2(128, 0, 64, 64)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gwkw4"]
 size = Vector2(80, 176)
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_67ma2"]
+random_pitch = 1.0255041
+streams_count = 1
+stream_0/stream = ExtResource("13_m0l77")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_bfkfc"]
+random_pitch = 1.0255041
+streams_count = 1
+stream_0/stream = ExtResource("14_m0l77")
+
 [sub_resource type="Theme" id="Theme_k0cf6"]
 
 [node name="main_game" type="Node2D" unique_id=641585228]
@@ -341,7 +351,7 @@ script = ExtResource("11_bp5p2")
 enemies = 17
 row_spacing = 90.0
 enemy_width = 64.0
-interval = 0.5
+interval = 1.0
 health = 2.0
 min_enemies = 5
 max_enemies = 12
@@ -377,13 +387,13 @@ offset_bottom = 528.0
 mouse_filter = 2
 
 [node name="tick" type="AudioStreamPlayer" parent="Speedmeter" unique_id=386473250]
-stream = ExtResource("13_m0l77")
+stream = SubResource("AudioStreamRandomizer_67ma2")
 volume_db = -9.727
 pitch_scale = 2.77
 bus = &"SFX"
 
 [node name="tock" type="AudioStreamPlayer" parent="Speedmeter" unique_id=1417222421]
-stream = ExtResource("14_m0l77")
+stream = SubResource("AudioStreamRandomizer_bfkfc")
 volume_db = -9.727
 bus = &"SFX"
 
@@ -410,6 +420,7 @@ visible = false
 [node name="deddd" type="Control" parent="." unique_id=752176115]
 process_mode = 3
 visible = false
+z_index = 2
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
