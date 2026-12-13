@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://dhswqegmkwuas"]
+
+[ext_resource type="AudioStream" uid="uid://lkrjt5q6j1sb" path="res://NoisesSFXs/GrapeSFX/grape(3).ogg" id="1_ii62f"]
+
+[resource]
+random_pitch = 1.0255041
+streams_count = 1
+stream_0/stream = ExtResource("1_ii62f")

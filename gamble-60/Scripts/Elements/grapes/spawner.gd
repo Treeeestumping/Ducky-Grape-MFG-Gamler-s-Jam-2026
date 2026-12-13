@@ -108,21 +108,29 @@ func _process(delta: float) -> void:
 
 func _on_dinglesnorf_body_entered(body: Node) -> void:
 	if "health" in body:
+		
 		Megaload.damage += 1
-	if "health" in body and not body.is_queued_for_deletion(): #hits grape
-		body.health -= 1
+		if body.is_in_group("grape"):
+			var sfx = randi_range(0, $GrapeSFX.get_child_count()-1) # Sorry for this lmao
+			print(sfx)
+			$GrapeSFX.get_child(sfx).play()
 		
-		var tween = create_tween()
-		tween.tween_property(body.get_child(1),"scale",Vector2(i_love_coding*0.8,i_love_coding*1.2),0.05)
-		tween.tween_property(body.get_child(1),"scale",Vector2(i_love_coding*1.2,i_love_coding*0.8),0.05)
-		tween.tween_property(body.get_child(1),"scale",Vector2(i_love_coding*1,i_love_coding*1),0.05)
-		
-		if body.health <= 0:
-			alive_grapes.erase(body)
-			body.queue_free()
-			if alive_grapes.is_empty():
-				Megaload.wave += 1
-				spawn_random_wave.call_deferred()
+		if not body.is_queued_for_deletion(): #hits grape
+			body.health -= 1
+			
+			var tween = create_tween()
+			tween.tween_property(body.get_child(1),"scale",Vector2(i_love_coding*0.8,i_love_coding*1.2),0.05)
+			tween.tween_property(body.get_child(1),"scale",Vector2(i_love_coding*1.2,i_love_coding*0.8),0.05)
+			tween.tween_property(body.get_child(1),"scale",Vector2(i_love_coding*1,i_love_coding*1),0.05)
+			
+			if body.health <= 0:
+				alive_grapes.erase(body)
+				body.queue_free()
+				if alive_grapes.is_empty():
+					Megaload.wave += 1
+					spawn_random_wave.call_deferred()
+
+
 
 func spawn_random_wave() -> void:
 	moved = 0

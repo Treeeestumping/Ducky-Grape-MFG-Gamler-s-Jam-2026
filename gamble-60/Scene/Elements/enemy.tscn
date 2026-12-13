@@ -2,61 +2,118 @@
 
 [ext_resource type="Script" uid="uid://cbrvk07tipd2s" path="res://Scripts/Elements/grapes/grape.gd" id="1_iee4r"]
 [ext_resource type="Texture2D" uid="uid://be2dlvgxoiy0v" path="res://Art/Placeholder/longstripgrape.png" id="1_sq4y5"]
+[ext_resource type="Texture2D" uid="uid://cphcfinj4gfql" path="res://Art/Placeholder/FIXEDSHEET-Sheet.png" id="3_84iok"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sq4y5"]
 radius = 32.0
 
-[sub_resource type="Animation" id="Animation_iee4r"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqdgu"]
+atlas = ExtResource("3_84iok")
+region = Rect2(768, 0, 128, 128)
 
-[sub_resource type="Animation" id="Animation_84iok"]
-resource_name = "grape_idle"
-length = 0.46
-loop_mode = 1
-step = 0.115
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.11111111, 0.22222222, 0.33333334),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [1, 2, 3, 2]
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_4nfrl"]
+atlas = ExtResource("3_84iok")
+region = Rect2(896, 0, 128, 128)
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_y7j6u"]
-_data = {
-&"RESET": SubResource("Animation_iee4r"),
-&"grape_idle": SubResource("Animation_84iok")
-}
+[sub_resource type="AtlasTexture" id="AtlasTexture_1q3io"]
+atlas = ExtResource("3_84iok")
+region = Rect2(768, 128, 128, 128)
 
-[node name="Grape" type="CharacterBody2D" unique_id=1491014694]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ifyc1"]
+atlas = ExtResource("3_84iok")
+region = Rect2(896, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vrb2e"]
+atlas = ExtResource("3_84iok")
+region = Rect2(512, 896, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3gsy"]
+atlas = ExtResource("3_84iok")
+region = Rect2(640, 896, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iee4r"]
+atlas = ExtResource("1_sq4y5")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_84iok"]
+atlas = ExtResource("1_sq4y5")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7j6u"]
+atlas = ExtResource("1_sq4y5")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hloda"]
+atlas = ExtResource("1_sq4y5")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omm15"]
+atlas = ExtResource("1_sq4y5")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mldv1"]
+atlas = ExtResource("1_sq4y5")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b230o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jqdgu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4nfrl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1q3io")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ifyc1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vrb2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3gsy")
+}],
+"loop": 1,
+"name": &"green",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iee4r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_84iok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7j6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hloda")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_omm15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mldv1")
+}],
+"loop": 1,
+"name": &"purple",
+"speed": 8.0
+}]
+
+[node name="Grape" type="CharacterBody2D" unique_id=1491014694 groups=["grape"]]
 script = ExtResource("1_iee4r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1482424724]
 shape = SubResource("CircleShape2D_sq4y5")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=776109345]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1768949829]
 texture_filter = 1
 position = Vector2(9.536743e-07, 0)
 scale = Vector2(0.625, 0.62499994)
-texture = ExtResource("1_sq4y5")
-hframes = 6
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=375022092]
-libraries/ = SubResource("AnimationLibrary_y7j6u")
+sprite_frames = SubResource("SpriteFrames_b230o")
+animation = &"purple"
+autoplay = "purple"
