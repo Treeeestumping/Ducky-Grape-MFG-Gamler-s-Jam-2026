@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://dn51wuhabrdxc"
 [autoload]
 
 SceneLoader="*uid://c0gtiugxatu37"
+Settings="*uid://c5e26wqag7vcq"
 
 [display]
 

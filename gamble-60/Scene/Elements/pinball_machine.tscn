@@ -77,6 +77,7 @@ libraries/ = SubResource("AnimationLibrary_rc5x6")
 
 [node name="Activate" type="AudioStreamPlayer" parent="Arms/SFX" unique_id=631751471]
 stream = ExtResource("4_rjp38")
+bus = &"SFX"
 
 [node name="flipper" type="RigidBody2D" parent="Arms" unique_id=1661173716]
 position = Vector2(448, 552)

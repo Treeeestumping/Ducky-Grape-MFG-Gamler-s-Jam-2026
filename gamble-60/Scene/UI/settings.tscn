@@ -2,7 +2,6 @@
 
 [ext_resource type="Theme" uid="uid://duaetrokh1l6g" path="res://Art/Technical/Styles/mainUI.tres" id="1_jdbrq"]
 [ext_resource type="Script" uid="uid://c5e26wqag7vcq" path="res://Scripts/UI/settings.gd" id="1_wr2x6"]
-[ext_resource type="Script" uid="uid://dno7vspl26nly" path="res://Scripts/UI/Soundadjusts/sfx_adjust.gd" id="2_adosp"]
 
 [node name="Settings" type="Control" unique_id=109903308]
 layout_mode = 3
@@ -98,6 +97,7 @@ offset_bottom = 148.0
 text = "Music:"
 
 [node name="SFX_Adjust" type="HSlider" parent="Panel/Sound" unique_id=1767423657]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 16.0
 offset_top = 72.0
@@ -107,10 +107,9 @@ max_value = 1.0
 step = 0.05
 value = 0.8
 tick_count = 1
-script = ExtResource("2_adosp")
-audio_bus_name = "SFX"
 
 [node name="Music_Adjust" type="HSlider" parent="Panel/Sound" unique_id=267001721]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 16.0
 offset_top = 160.0
@@ -120,10 +119,10 @@ max_value = 1.0
 step = 0.05
 value = 0.8
 tick_count = 1
-script = ExtResource("2_adosp")
-audio_bus_name = "Music"
 
 [connection signal="pressed" from="Panel/Fullscreen/Fullscreen" to="." method="_on_fullscreen_pressed"]
 [connection signal="pressed" from="Panel/Back" to="." method="_on_back_pressed"]
+[connection signal="value_changed" from="Panel/Sound/SFX_Adjust" to="." method="_on_sfx_adjust_value_changed"]
 [connection signal="value_changed" from="Panel/Sound/SFX_Adjust" to="Panel/Sound/SFX_Adjust" method="_on_value_changed"]
+[connection signal="value_changed" from="Panel/Sound/Music_Adjust" to="." method="_on_music_adjust_value_changed"]
 [connection signal="value_changed" from="Panel/Sound/Music_Adjust" to="Panel/Sound/Music_Adjust" method="_on_value_changed"]

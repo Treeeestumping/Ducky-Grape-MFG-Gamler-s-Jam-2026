@@ -9,3 +9,6 @@ res://Scripts/UI/title_screen.gd
 res://Scene/loading_screen.tscn
 res://Scripts/Mech/loading_screen.gd
 res://Scene/Elements/pinball_machine.tscn
+res://Scene/Dinglesnorf/dinglesnorf.tscn
+res://Scripts/Mech/user_preferences.gd
+res://Scripts/UI/Soundadjusts/sfx_adjust.gd

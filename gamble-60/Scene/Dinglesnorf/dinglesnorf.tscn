@@ -39,9 +39,11 @@ color = Color(1, 1, 1, 0.18039216)
 
 [node name="Bump" type="AudioStreamPlayer" parent="SFX" unique_id=627039529]
 stream = ExtResource("3_5la1m")
+bus = &"SFX"
 
 [node name="Hit" type="AudioStreamPlayer" parent="SFX" unique_id=400302658]
 stream = ExtResource("4_67ma2")
+bus = &"SFX"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=959208925]
 position = Vector2(9.536743e-07, 9.536743e-07)
