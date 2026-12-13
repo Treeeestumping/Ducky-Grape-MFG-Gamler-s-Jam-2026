@@ -4,8 +4,8 @@ extends Control
 func _ready() -> void:
 	$Settings.visible = false
 	visible = false
-	get_tree().paused = false
-	
+	get_tree().paused = true
+	add_to_group("load_listeners")
 	
 
 func _process(delta: float) -> void:
@@ -16,11 +16,18 @@ func _process(delta: float) -> void:
 			$VBoxContainer.visible = !$VBoxContainer.visible
 		elif $VBoxContainer.visible and $Panel2.visible:
 			toggle_pause()
+	if Input.is_action_just_pressed("restart"):
+		reset_stage()
+
 	
 
 func toggle_pause():
 	get_tree().paused = !get_tree().paused
 	visible = get_tree().paused
+
+func reset_stage():
+	get_tree().paused = false
+	SceneLoader.load_scene(ResourceUID.id_to_text(ResourceLoader.get_resource_uid(get_tree().current_scene.scene_file_path)))
 
 func _on_resume_pressed() -> void:
 	get_tree().paused = false
@@ -38,7 +45,8 @@ func _on_exit_to_title_pressed() -> void:
 	SceneLoader.load_scene("uid://b0mx0mx5ksayp")
 	
 
-
 func _on_restart_pressed() -> void:
+	reset_stage()
+
+func _on_load_event(event: String):
 	get_tree().paused = false
-	SceneLoader.load_scene("uid://dphhn2gyihk7l")

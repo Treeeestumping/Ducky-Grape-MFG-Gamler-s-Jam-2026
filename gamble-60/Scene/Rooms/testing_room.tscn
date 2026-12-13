@@ -32,6 +32,7 @@ position = Vector2(488, 240)
 physics_material_override = SubResource("PhysicsMaterial_xoorh")
 gravity_scale = 2.57
 max_contacts_reported = 2000
-ball_scale = 0.735
+ball_scale = 0.48
 
 [node name="Pause_Menu" parent="." unique_id=1999322314 instance=ExtResource("5_f0nq6")]
+visible = false
