@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c48tbsi6wik0t"]
+
+[ext_resource type="Texture2D" uid="uid://qkx6b7ldvehe" path="res://Art/Placeholder/duckytitlescreen.png" id="1_2b4d2"]
+[ext_resource type="Script" uid="uid://berdvile47b0c" path="res://Scene/Elements/cardthingy.gd" id="1_f37yg"]
+[ext_resource type="Shader" uid="uid://bfbrns1g2cng4" path="res://Scene/Elements/titleart.gdshader" id="1_ymf8e"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ymf8e"]
+shader = ExtResource("1_ymf8e")
+shader_parameter/fov = 75.9950035622625
+shader_parameter/cull_back = true
+shader_parameter/y_rot = 0.0
+shader_parameter/x_rot = 0.0
+shader_parameter/inset = 0.3710000176225
+
+[node name="Button" type="Button" unique_id=140660583 node_paths=PackedStringArray("title_texture")]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_f37yg")
+title_texture = NodePath("TextureRect")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1687139048]
+material = SubResource("ShaderMaterial_ymf8e")
+layout_mode = 0
+offset_right = 879.4074
+offset_bottom = 848.0
+texture = ExtResource("1_2b4d2")

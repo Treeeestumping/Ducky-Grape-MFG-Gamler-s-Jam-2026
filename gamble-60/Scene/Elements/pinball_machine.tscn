@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b5cw4r51wy2n8" path="res://Scene/Elements/bumper.tscn" id="1_rc5x6"]
 [ext_resource type="Script" uid="uid://etccbsvtv7so" path="res://Scripts/Elements/PinballMachine/flipper.gd" id="3_4fyn1"]
 [ext_resource type="AudioStream" uid="uid://3fsrjpindkqj" path="res://NoisesSFXs/Placeholder/ExtraJumpSFX.wav" id="4_rjp38"]
-[ext_resource type="Texture2D" uid="uid://bupydms8nlihs" path="res://Art/full_sprite_sheet.png" id="5_r3vx5"]
+[ext_resource type="Texture2D" uid="uid://bupydms8nlihs" path="res://Art/Placeholder/full_sprite_sheet.png" id="5_r3vx5"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_lytke"]
 a = Vector2(-40, 24)

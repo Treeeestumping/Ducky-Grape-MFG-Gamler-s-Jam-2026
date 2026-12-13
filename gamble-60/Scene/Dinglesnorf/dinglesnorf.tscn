@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c0re7ow1st04y" path="res://Scripts/Elements/Dinglesnorf/dinglesnorf.gd" id="1_6me11"]
 [ext_resource type="Texture2D" uid="uid://c4xpg0k3w0ujg" path="res://Art/Placeholder/32BITPLACEHOLDER_4.png" id="2_6me11"]
 [ext_resource type="Script" uid="uid://kbkb7nr6uurt" path="res://Scene/Dinglesnorf/collision_shape_2d.gd" id="2_a0oj2"]
-[ext_resource type="Texture2D" uid="uid://bupydms8nlihs" path="res://Art/full_sprite_sheet.png" id="2_bfkfc"]
+[ext_resource type="Texture2D" uid="uid://bupydms8nlihs" path="res://Art/Placeholder/full_sprite_sheet.png" id="2_bfkfc"]
 [ext_resource type="AudioStream" uid="uid://xi33yggtw8xp" path="res://NoisesSFXs/Placeholder/iedurodrigues-duck-quack-112941.mp3" id="3_5la1m"]
 [ext_resource type="AudioStream" uid="uid://dklmrig2ke7aw" path="res://NoisesSFXs/Placeholder/DashSFX.wav" id="4_67ma2"]
 

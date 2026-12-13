@@ -1,24 +1,32 @@
 [gd_scene format=3 uid="uid://b0mx0mx5ksayp"]
 
 [ext_resource type="Script" uid="uid://dmhj6hed75rae" path="res://Scripts/UI/title_screen.gd" id="1_owywx"]
-[ext_resource type="Texture2D" uid="uid://cjn3r0neagm5x" path="res://Art/Placeholder/2026_07_03_0sb_Kleki.png" id="1_ygbon"]
+[ext_resource type="Shader" uid="uid://2hbtutpd2kvd" path="res://Scene/Rooms/scrollingbackgrund.gdshader" id="2_cbh21"]
 [ext_resource type="Theme" uid="uid://duaetrokh1l6g" path="res://Art/Technical/Styles/mainUI.tres" id="2_f8hby"]
 [ext_resource type="Texture2D" uid="uid://c4y132iq25drh" path="res://Art/Placeholder/Dinglesnorf.png" id="3_7jo6w"]
-[ext_resource type="FontFile" uid="uid://d38vsgev81x05" path="res://Art/Technical/Fonts/DynaPuff-VariableFont_wdth,wght.ttf" id="4_kibhg"]
+[ext_resource type="Texture2D" uid="uid://45p0l0aptmpe" path="res://Art/Placeholder/scrollin g texture.png" id="3_vm46j"]
 [ext_resource type="AudioStream" uid="uid://byqk7tq0d55je" path="res://Music/Placeholder/Lolaaa.mp3" id="5_5kfv6"]
 [ext_resource type="PackedScene" uid="uid://dl6chrjnw20aq" path="res://Scene/UI/settings.tscn" id="7_kjdgv"]
+[ext_resource type="PackedScene" uid="uid://c48tbsi6wik0t" path="res://Scene/Elements/titleart.tscn" id="8_cbh21"]
+[ext_resource type="FontFile" uid="uid://ckfxig4fhmopu" path="res://Art/Technical/Fonts/Mars Needs Cunnilingus.ttf" id="9_vm46j"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cbh21"]
+shader = ExtResource("2_cbh21")
+
+[sub_resource type="Theme" id="Theme_vm46j"]
 
 [node name="Title_Screen" type="Node2D" unique_id=552832067]
 script = ExtResource("1_owywx")
 
-[node name="BG" type="Sprite2D" parent="." unique_id=1966156399]
-modulate = Color(0.6789437, 0.6789437, 0.6789437, 1)
-self_modulate = Color(0.9690915, 0.9442614, 0.947324, 1)
-z_index = -10
-position = Vector2(544, 320)
-scale = Vector2(1.2159817, 0.9021164)
-texture = ExtResource("1_ygbon")
-metadata/_edit_lock_ = true
+[node name="Scrolling bg" type="TextureRect" parent="." unique_id=1336998666]
+material = SubResource("ShaderMaterial_cbh21")
+offset_left = -192.0
+offset_top = -21.0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("3_vm46j")
+stretch_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="." unique_id=757889865]
 anchors_preset = -1
@@ -33,6 +41,7 @@ offset_bottom = 616.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_f8hby")
+metadata/_edit_use_anchors_ = true
 
 [node name="Play" type="Button" parent="Panel" unique_id=904697426]
 layout_mode = 1
@@ -48,6 +57,7 @@ offset_bottom = -68.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Play"
+metadata/_edit_use_anchors_ = true
 
 [node name="Settings" type="Button" parent="Panel" unique_id=2126859474]
 layout_mode = 1
@@ -63,6 +73,7 @@ offset_bottom = 36.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Settings"
+metadata/_edit_use_anchors_ = true
 
 [node name="Exit" type="Button" parent="Panel" unique_id=1331810306]
 layout_mode = 1
@@ -78,20 +89,13 @@ offset_bottom = 140.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Exit"
+metadata/_edit_use_anchors_ = true
 
 [node name="Dinglesnorf" type="Sprite2D" parent="." unique_id=1346400961]
+visible = false
 position = Vector2(336, 400)
 rotation = 0.51487213
 texture = ExtResource("3_7jo6w")
-
-[node name="Dinglesnorf the Grape Killer" type="Label" parent="." unique_id=1626169247]
-offset_left = 40.0
-offset_top = 32.0
-offset_right = 608.0
-offset_bottom = 81.0
-theme_override_fonts/font = ExtResource("4_kibhg")
-theme_override_font_sizes/font_size = 40
-text = "Dinglesnorf the Grape Killer"
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=1267881366]
 stream = ExtResource("5_5kfv6")
@@ -119,6 +123,28 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_f8hby")
 text = "How 2 Play"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" parent="." unique_id=140660583 instance=ExtResource("8_cbh21")]
+offset_left = 16.0
+offset_top = -96.0
+offset_right = 24.0
+offset_bottom = -88.0
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=11934353]
+offset_left = 304.0
+offset_top = 616.0
+offset_right = 768.0
+offset_bottom = 656.0
+theme = SubResource("Theme_vm46j")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/normal_font = ExtResource("9_vm46j")
+bbcode_enabled = true
+text = "[wave freq=5 val=10][rainbow freq=1.0 sat=0.8 val=0.8 speed=1.0][shake rate=20.0 level=5 connected=1]a game by micah sanchez, treestumping, and lijiz[/shake][/rainbow][/wave].
+"
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="Panel/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Panel/Settings" to="." method="_on_settings_pressed"]

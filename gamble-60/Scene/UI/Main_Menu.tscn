@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bwcl3wnpdx0nk"]
 
 [ext_resource type="Theme" uid="uid://duaetrokh1l6g" path="res://Art/Technical/Styles/mainUI.tres" id="1_ik4p0"]
+[ext_resource type="PackedScene" uid="uid://c48tbsi6wik0t" path="res://Scene/Elements/titleart.tscn" id="2_pqeke"]
 
 [node name="Main_Menu" type="Control" unique_id=1020527688]
 layout_mode = 3
@@ -92,3 +93,10 @@ offset_bottom = 212.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Exit to Title"
+
+[node name="Button" parent="." unique_id=140660583 instance=ExtResource("2_pqeke")]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 72.0
+offset_right = 24.0
+offset_bottom = 80.0
