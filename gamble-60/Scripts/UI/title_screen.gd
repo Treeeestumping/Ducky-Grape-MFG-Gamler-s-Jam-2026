@@ -7,7 +7,7 @@ func _ready() -> void:
 		MusicPlayer.play_music(level_music)
 
 func _on_play_pressed() -> void:
-	SceneLoader.load_scene("uid://dphhn2gyihk7l")
+	SceneLoader.load_scene("uid://cw2q470d7ybpw")
 
 func _on_settings_pressed() -> void:
 	$Settings.show()

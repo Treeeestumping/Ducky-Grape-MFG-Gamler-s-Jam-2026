@@ -4,8 +4,8 @@ extends Control
 func _ready() -> void:
 	$Settings.visible = false
 	visible = false
-	get_tree().paused = true
 	add_to_group("load_listeners")
+	
 	
 
 func _process(delta: float) -> void:

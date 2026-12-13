@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://di2fj6ii1p8ds"]
 
+[ext_resource type="FontFile" uid="uid://ckfxig4fhmopu" path="res://Art/Technical/Fonts/Mars Needs Cunnilingus.ttf" id="1_chmh7"]
 [ext_resource type="Script" uid="uid://b6mkcn83jdcbg" path="res://Scripts/UI/dev_ui.gd" id="1_fcx12"]
+
+[sub_resource type="Theme" id="Theme_6nmtt"]
+default_font = ExtResource("1_chmh7")
 
 [node name="Dev_UI" type="Control" unique_id=699496037]
 layout_mode = 3
@@ -9,24 +13,35 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_6nmtt")
 script = ExtResource("1_fcx12")
 
-[node name="FPS" type="Label" parent="." unique_id=2127639174]
+[node name="FPS" type="RichTextLabel" parent="." unique_id=1664252739]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 256.0
+offset_bottom = 39.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
 text = "FPS: "
 
-[node name="Time" type="Label" parent="." unique_id=1193753828]
+[node name="Health" type="RichTextLabel" parent="." unique_id=857630671]
 layout_mode = 0
-offset_top = 24.0
-offset_right = 40.0
-offset_bottom = 47.0
-text = "Time: "
+offset_left = 16.0
+offset_top = 40.0
+offset_right = 264.0
+offset_bottom = 63.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "Health: "
 
-[node name="Dogs" type="Label" parent="." unique_id=543356321]
+[node name="Wave" type="RichTextLabel" parent="." unique_id=1895197728]
 layout_mode = 0
-offset_top = 48.0
-offset_right = 93.0
-offset_bottom = 71.0
-text = "Dogs found: "
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 352.0
+offset_bottom = 87.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "Wave: "

@@ -8,7 +8,6 @@ var velocity = self.linear_velocity
 var gravity = self.gravity_scale
 var mouse_over_hitbox = false
 var dragging = false
-var draggable = true
 var strength
 
 const launchy = 100
@@ -18,6 +17,7 @@ func _ready() -> void:
 	$Area2D/CollisionShape2D.scale *= ball_scale
 	$Polygon2D.visible = false
 	self.gravity_scale = 0
+	Megaload.draggable = true
 
 
 	#process_mode = Node.PROCESS_MODE_INHERIT
@@ -28,12 +28,14 @@ func _physics_process(delta: float) -> void:
 	if show_velocity == true:
 		print("anglular: " + str(angle_velocity))
 		print("linear" + str(velocity))
-	if draggable:
+	if Input.is_action_just_pressed("click"):
+		print(get_local_mouse_position())
+	if Megaload.draggable:
 		if Input.is_action_just_released("click"):
 			if dragging:
 				$Polygon2D.visible = false
 				if !mouse_over_hitbox:
-					draggable = false
+					Megaload.draggable = false
 					self.linear_velocity = -get_local_mouse_position().normalized() * strength * 1000
 					self.gravity_scale = gravity
 					
@@ -66,6 +68,7 @@ func _on_body_entered(body: Node) -> void:
 		self.linear_velocity.y += -launchy
 		$SFX/Bump.play()
 		$SFX/Hit.play()
+
 
 
 func _on_area_2d_mouse_entered() -> void:

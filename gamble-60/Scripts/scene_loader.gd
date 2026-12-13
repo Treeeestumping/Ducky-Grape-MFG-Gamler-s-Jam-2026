@@ -37,6 +37,8 @@ func _process(_delta: float) -> void:
 		ResourceLoader.THREAD_LOAD_INVALID_RESOURCE, ResourceLoader.THREAD_LOAD_FAILED:
 			set_process(false)
 		ResourceLoader.THREAD_LOAD_LOADED:
+			set_process(false)
 			loaded_resources = ResourceLoader.load_threaded_get(scene_path)
+			get_tree().paused = true
 			get_tree().change_scene_to_packed(loaded_resources)
 			load_finished.emit()

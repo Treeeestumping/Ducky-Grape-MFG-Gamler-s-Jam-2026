@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://b0mx0mx5ksayp"]
 
 [ext_resource type="Script" uid="uid://dmhj6hed75rae" path="res://Scripts/UI/title_screen.gd" id="1_owywx"]
-[ext_resource type="Shader" uid="uid://2hbtutpd2kvd" path="res://Scene/Rooms/scrollingbackgrund.gdshader" id="2_cbh21"]
 [ext_resource type="Theme" uid="uid://duaetrokh1l6g" path="res://Art/Technical/Styles/mainUI.tres" id="2_f8hby"]
+[ext_resource type="Shader" uid="uid://bt8tomru4qqy" path="res://Scene/Rooms/scrollingbg.gdshader" id="2_kj02v"]
 [ext_resource type="Texture2D" uid="uid://c4y132iq25drh" path="res://Art/Placeholder/Dinglesnorf.png" id="3_7jo6w"]
 [ext_resource type="Texture2D" uid="uid://45p0l0aptmpe" path="res://Art/Placeholder/scrollin g texture.png" id="3_vm46j"]
 [ext_resource type="Shader" uid="uid://y40mlf5w4c58" path="res://Scene/Rooms/lemons.gdshader" id="4_kj02v"]
@@ -18,7 +18,9 @@ beat_count = 192
 loop = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cbh21"]
-shader = ExtResource("2_cbh21")
+shader = ExtResource("2_kj02v")
+shader_parameter/speed_x = 0.3
+shader_parameter/speed_y = 0.3
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5b6ix"]
 shader = ExtResource("4_kj02v")
@@ -42,6 +44,8 @@ script = ExtResource("1_owywx")
 level_music = SubResource("AudioStreamMP3_cbh21")
 
 [node name="Scrolling bg" type="TextureRect" parent="." unique_id=1336998666]
+texture_filter = 1
+texture_repeat = 2
 material = SubResource("ShaderMaterial_cbh21")
 offset_left = -192.0
 offset_top = -21.0
@@ -52,6 +56,8 @@ stretch_mode = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="Scrolling bg" unique_id=962260316]
+texture_filter = 1
+texture_repeat = 2
 material = SubResource("ShaderMaterial_5b6ix")
 layout_mode = 0
 offset_top = -1.0

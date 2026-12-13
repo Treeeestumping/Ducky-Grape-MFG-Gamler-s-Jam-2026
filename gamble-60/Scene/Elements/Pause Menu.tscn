@@ -64,6 +64,7 @@ layout_mode = 2
 text = "Exit to Title"
 
 [node name="Settings" parent="." unique_id=109903308 instance=ExtResource("2_8gx2b")]
+z_index = 11
 layout_mode = 1
 offset_left = 560.0
 offset_top = 296.0

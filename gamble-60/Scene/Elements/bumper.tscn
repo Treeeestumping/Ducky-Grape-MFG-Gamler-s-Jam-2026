@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b5cw4r51wy2n8"]
 
-[ext_resource type="Texture2D" uid="uid://bivlxrhxp3fc0" path="res://Art/Placeholder/32BITPLACEHOLDER_3.png" id="1_7gnvu"]
+[ext_resource type="Texture2D" uid="uid://cxpq7mjvsiqa3" path="res://Art/Placeholder/LEMON.png" id="1_7gnvu"]
+[ext_resource type="Script" uid="uid://d3upvq2aa0auf" path="res://Scene/Elements/bumper.gd" id="1_f5vr7"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6me11"]
 bounce = 11.9
@@ -10,13 +11,23 @@ radius = 16.0
 
 [node name="bumper" type="StaticBody2D" unique_id=1768522269]
 physics_material_override = SubResource("PhysicsMaterial_6me11")
+script = ExtResource("1_f5vr7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=156304881]
+texture_filter = 1
+scale = Vector2(0.375, 0.375)
 texture = ExtResource("1_7gnvu")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1001069978]
+[node name="Area2D" type="Area2D" parent="." unique_id=722078630]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1001069978]
+shape = SubResource("CircleShape2D_uyvge")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1184942849]
 shape = SubResource("CircleShape2D_uyvge")
 
 [node name="SFX" type="Node" parent="." unique_id=2087245020]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SFX" unique_id=36868348]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
