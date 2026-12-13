@@ -1,3 +1,7 @@
+Polygon2D
+CollisionShape2D
+Area2D
+AudioStreamPlayer
 Button
 ColorRect
 Panel
@@ -8,5 +12,3 @@ Sprite2D
 Node2D
 AnimationPlayer
 AnimatedSprite2D
-CollisionShape2D
-RigidBody2D

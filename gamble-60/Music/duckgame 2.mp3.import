@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://u6y6gganc676"
+path="res://.godot/imported/duckgame 2.mp3-83e9c1c2dd3bf16701f2a9044a0d38b5.mp3str"
+
+[deps]
+
+source_file="res://Music/duckgame 2.mp3"
+dest_files=["res://.godot/imported/duckgame 2.mp3-83e9c1c2dd3bf16701f2a9044a0d38b5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

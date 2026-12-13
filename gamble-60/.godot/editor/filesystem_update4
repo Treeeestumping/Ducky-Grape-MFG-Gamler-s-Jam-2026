@@ -1,14 +1,5 @@
-res://Scene/Rooms/title_screen.tscn
+res://Scene/UI/Music_Player.tscn
 res://Art/Technical/Styles/mainUI.tres
-res://Scripts/UI/settings.gd
-res://Scene/UI/settings.tscn
 res://Scene/Rooms/testing_room.tscn
-res://Scene/Elements/Pause Menu.tscn
-res://Scripts/UI/pause_menu.gd
-res://Scripts/UI/title_screen.gd
-res://Scene/loading_screen.tscn
-res://Scripts/Mech/loading_screen.gd
-res://Scene/Elements/pinball_machine.tscn
+res://Scripts/Elements/Dinglesnorf/dinglesnorf.gd
 res://Scene/Dinglesnorf/dinglesnorf.tscn
-res://Scripts/Mech/user_preferences.gd
-res://Scripts/UI/Soundadjusts/sfx_adjust.gd

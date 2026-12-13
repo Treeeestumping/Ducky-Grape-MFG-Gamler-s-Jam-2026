@@ -5,17 +5,59 @@ extends RigidBody2D
 
 var angle_velocity = self.angular_velocity
 var velocity = self.linear_velocity
+var gravity = self.gravity_scale
+var mouse_over_hitbox = false
+var dragging = false
+var draggable = true
+var strength
 
 const launchy = 100
 func _ready() -> void:
 	$CollisionShape2D.scale *= ball_scale
 	$Sprite2D.scale *= ball_scale
+	$Area2D/CollisionShape2D.scale *= ball_scale
+	$Polygon2D.visible = false
+	self.gravity_scale = 0
 
-func _physics_process(_delta: float) -> void:
+
+	#process_mode = Node.PROCESS_MODE_INHERIT
+	
+
+func _physics_process(delta: float) -> void:
+	
 	if show_velocity == true:
 		print("anglular: " + str(angle_velocity))
 		print("linear" + str(velocity))
+	if draggable:
+		if Input.is_action_just_released("click"):
+			if dragging:
+				$Polygon2D.visible = false
+				if !mouse_over_hitbox:
+					draggable = false
+					self.linear_velocity = -get_local_mouse_position().normalized() * strength * 1000
+					self.gravity_scale = gravity
+					
+		if Input.is_action_pressed("click"):
+			if Input.is_action_just_pressed("click") and mouse_over_hitbox:
+				print("draggingg")
+				dragging = true
+				$Polygon2D.visible = true
+		elif !Input.is_action_pressed("click"):
+			dragging = false
+		$Polygon2D.rotation = -((get_viewport().get_mouse_position() - get_global_transform_with_canvas().origin) * Vector2(1, -1)).angle() - PI / 2
+		var points: PackedVector2Array = $Polygon2D.polygon
+		points[2] = $Polygon2D.get_local_mouse_position()
+		$Polygon2D.polygon = points
+		strength = (min(get_local_mouse_position().length() * 4, 1000) / 1000)
+		$Polygon2D.color = Color(Color.from_hsv(0.3 - 0.3 * strength,0.5,1))
+	
+
+
+
+
+
 #	print(is_contact_monitor_enabled())
+
 
 func _on_body_entered(body: Node) -> void:
 #	print(body.name)
@@ -24,3 +66,11 @@ func _on_body_entered(body: Node) -> void:
 		self.linear_velocity.y += -launchy
 		$SFX/Bump.play()
 		$SFX/Hit.play()
+
+
+func _on_area_2d_mouse_entered() -> void:
+	mouse_over_hitbox = true
+
+
+func _on_area_2d_mouse_exited() -> void:
+	mouse_over_hitbox = false
