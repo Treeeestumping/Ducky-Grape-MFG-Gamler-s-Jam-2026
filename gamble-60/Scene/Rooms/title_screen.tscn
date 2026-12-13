@@ -5,6 +5,8 @@
 [ext_resource type="Theme" uid="uid://duaetrokh1l6g" path="res://Art/Technical/Styles/mainUI.tres" id="2_f8hby"]
 [ext_resource type="Texture2D" uid="uid://c4y132iq25drh" path="res://Art/Placeholder/Dinglesnorf.png" id="3_7jo6w"]
 [ext_resource type="Texture2D" uid="uid://45p0l0aptmpe" path="res://Art/Placeholder/scrollin g texture.png" id="3_vm46j"]
+[ext_resource type="Shader" uid="uid://y40mlf5w4c58" path="res://Scene/Rooms/lemons.gdshader" id="4_kj02v"]
+[ext_resource type="Texture2D" uid="uid://cxpq7mjvsiqa3" path="res://Art/Placeholder/LEMON.png" id="5_uwkdn"]
 [ext_resource type="PackedScene" uid="uid://dl6chrjnw20aq" path="res://Scene/UI/settings.tscn" id="7_kjdgv"]
 [ext_resource type="PackedScene" uid="uid://c48tbsi6wik0t" path="res://Scene/Elements/titleart.tscn" id="8_cbh21"]
 [ext_resource type="FontFile" uid="uid://ckfxig4fhmopu" path="res://Art/Technical/Fonts/Mars Needs Cunnilingus.ttf" id="9_vm46j"]
@@ -17,6 +19,21 @@ loop = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cbh21"]
 shader = ExtResource("2_cbh21")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5b6ix"]
+shader = ExtResource("4_kj02v")
+shader_parameter/g_random_seed = 0.0
+shader_parameter/g_grid_size = Vector2(7.76, 9)
+shader_parameter/g_cell_offset = Vector2(0, 0)
+shader_parameter/g_speed = Vector2(0.105, 0.27)
+shader_parameter/g_draw_size_min = 0.638000030305
+shader_parameter/g_draw_size_max = 0.4
+shader_parameter/tex_draw = ExtResource("5_uwkdn")
+shader_parameter/g_color_a = Color(1, 1, 1, 1)
+shader_parameter/g_color_b = Color(1, 1, 1, 1)
+shader_parameter/g_rot_global_speed = -5.645
+shader_parameter/g_rot_min_speed = 0.1
+shader_parameter/g_rot_max_speed = 1.0
 
 [sub_resource type="Theme" id="Theme_vm46j"]
 
@@ -32,6 +49,41 @@ offset_right = 1152.0
 offset_bottom = 648.0
 texture = ExtResource("3_vm46j")
 stretch_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Scrolling bg" unique_id=962260316]
+material = SubResource("ShaderMaterial_5b6ix")
+layout_mode = 0
+offset_top = -1.0
+offset_right = 1344.0
+offset_bottom = 1343.0
+texture = ExtResource("5_uwkdn")
+
+[node name="Dinglesnorf" type="Sprite2D" parent="." unique_id=1346400961]
+visible = false
+position = Vector2(336, 400)
+rotation = 0.51487213
+texture = ExtResource("3_7jo6w")
+
+[node name="Button" parent="." unique_id=140660583 instance=ExtResource("8_cbh21")]
+offset_left = 16.0
+offset_top = -96.0
+offset_right = 24.0
+offset_bottom = -88.0
+metadata/_edit_use_anchors_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=11934353]
+offset_left = 304.0
+offset_top = 616.0
+offset_right = 768.0
+offset_bottom = 656.0
+theme = SubResource("Theme_vm46j")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/normal_font = ExtResource("9_vm46j")
+bbcode_enabled = true
+text = "[wave freq=5 val=10][rainbow freq=1.0 sat=0.8 val=0.8 speed=1.0][shake rate=20.0 level=5 connected=1]a game by micah sanchez, treestumping, and lijiz[/shake][/rainbow][/wave].
+"
 metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="." unique_id=757889865]
@@ -97,11 +149,22 @@ grow_vertical = 2
 text = "Exit"
 metadata/_edit_use_anchors_ = true
 
-[node name="Dinglesnorf" type="Sprite2D" parent="." unique_id=1346400961]
-visible = false
-position = Vector2(336, 400)
-rotation = 0.51487213
-texture = ExtResource("3_7jo6w")
+[node name="Exit2" type="Button" parent="Panel" unique_id=1788310256]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -932.0
+offset_top = 124.0
+offset_right = -660.0
+offset_bottom = 196.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_f8hby")
+text = "How 2 Play"
+metadata/_edit_use_anchors_ = true
 
 [node name="Settings" parent="." unique_id=109903308 instance=ExtResource("7_kjdgv")]
 visible = false
@@ -109,43 +172,6 @@ offset_left = 920.0
 offset_top = 344.0
 offset_right = 920.0
 offset_bottom = 344.0
-
-[node name="Exit" type="Button" parent="." unique_id=1788310256]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 16.0
-offset_top = 560.0
-offset_right = 288.0
-offset_bottom = 632.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_f8hby")
-text = "How 2 Play"
-metadata/_edit_use_anchors_ = true
-
-[node name="Button" parent="." unique_id=140660583 instance=ExtResource("8_cbh21")]
-offset_left = 16.0
-offset_top = -96.0
-offset_right = 24.0
-offset_bottom = -88.0
-metadata/_edit_use_anchors_ = true
-
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=11934353]
-offset_left = 304.0
-offset_top = 616.0
-offset_right = 768.0
-offset_bottom = 656.0
-theme = SubResource("Theme_vm46j")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/normal_font = ExtResource("9_vm46j")
-bbcode_enabled = true
-text = "[wave freq=5 val=10][rainbow freq=1.0 sat=0.8 val=0.8 speed=1.0][shake rate=20.0 level=5 connected=1]a game by micah sanchez, treestumping, and lijiz[/shake][/rainbow][/wave].
-"
-metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="Panel/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Panel/Settings" to="." method="_on_settings_pressed"]
