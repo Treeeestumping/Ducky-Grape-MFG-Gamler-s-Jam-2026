@@ -17,3 +17,11 @@ func _on_exit_pressed() -> void:
 
 func _on_exit_2_pressed() -> void:
 	SceneLoader.load_scene("uid://dmhj6hed75rae")
+
+
+func _on_how_2_quack_pressed() -> void:
+	$AudioStreamPlayer.play()
+
+
+func _on_button_BIG_DINGLE_pressed() -> void:
+	$phatquack.play()

@@ -1,6 +1,7 @@
 extends Control
 
 const THE_grape := preload("res://Scene/Elements/enemy.tscn")
+const THE_lemon := preload("res://Scene/Elements/bumper.tscn")
 
 @export var enemies: int = 0
 @export var board_width: float = 512.0
@@ -19,12 +20,14 @@ var moved = 0
 var count = 0
 var ticker_rot = -120
 var needle
+var placing_lemon = false
 #var ticker_rot = 135
 
 func _ready() -> void:
 	needle = $"../Speedmeter/needle"
 	needle.rotation = deg_to_rad(ticker_rot)
 	Megaload.wave = 0
+	Megaload.damage = 10
 	spawn_random_wave()
 
 func spawn_wave(amount: int) -> void:
@@ -75,10 +78,36 @@ func _process(delta: float) -> void:
 		needle.rotation = lerp_angle(needle.rotation, deg_to_rad(-120 + count * (255 / 11)), 30 * delta)
 	if position.y >= 290:
 		kill()
+	if Input.is_action_pressed("place_lemon") and (Megaload.damage >= 10):
+		#THE_lemon.instantiate()
+		placing_lemon = true
+		$"../Selecting".visible = true
+		Engine.time_scale = 0.1
+		if Input.is_action_just_pressed("click"):
+			var lemon = THE_lemon.instantiate()
+			lemon.position = get_global_mouse_position()
+			add_sibling(lemon)
+			Megaload.damage -= 10
+	if Input.is_action_just_released("place_lemon"):
+		placing_lemon = false
+	if placing_lemon:
+		$"../Selecting/Sprite2D".visible = true
+		$"../Selecting/Sprite2D".position = get_global_mouse_position()
+	else:
+		Engine.time_scale = 1
+		$"../Selecting".visible = false
+		if "visible" in $"../Selecting/Sprite2D":
+			$"../Selecting/Sprite2D".visible = false
+		$"../TextureButton/TextEdit".visible = false
+	if Megaload.damage >= 10:
+		$"../TextureButton/TextEdit".visible = true
+		
 
 
 
 func _on_dinglesnorf_body_entered(body: Node) -> void:
+	if "health" in body:
+		Megaload.damage += 1
 	if "health" in body and not body.is_queued_for_deletion():
 		body.health -= 1
 		if body.health <= 0:
