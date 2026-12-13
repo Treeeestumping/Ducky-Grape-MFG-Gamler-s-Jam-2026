@@ -5,4 +5,3 @@ load_path = "res://.godot/imported/FIXEDSHEET-Sheet.png-2cebcdacffd1a7aafdfe04fd
 
 [resource]
 atlas = SubResource("CompressedTexture2D_s8k8x")
-region = Rect2(896, 256, 128, 128)
