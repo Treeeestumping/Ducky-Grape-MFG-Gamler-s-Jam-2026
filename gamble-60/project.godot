@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Gamble60"
+config/name="Ducky Grape Mfg Gamler S Jam 2026 Main"
 run/main_scene="uid://b0mx0mx5ksayp"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -72,6 +72,14 @@ click={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=2
 rendering_device/driver.windows="d3d12"
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
 environment/stretch/aspect="keep"
+
+[shader_globals]
+
+mouse_screen_pos={
+"type": "vec2",
+"value": Vector2(0, 0)
+}

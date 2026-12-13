@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://belldtluqjah0"]
 
 [ext_resource type="Script" uid="uid://etccbsvtv7so" path="res://Scripts/Elements/PinballMachine/flipper.gd" id="1_mjefl"]
-[ext_resource type="Texture2D" uid="uid://bupydms8nlihs" path="res://Art/full_sprite_sheet.png" id="2_mjefl"]
+[ext_resource type="Texture2D" uid="uid://bupydms8nlihs" path="res://Art/Placeholder/full_sprite_sheet.png" id="2_mjefl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6nmtt"]
 size = Vector2(128, 32)
