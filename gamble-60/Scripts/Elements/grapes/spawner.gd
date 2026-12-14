@@ -58,6 +58,8 @@ func spawn(pos: Vector2) -> void:
 	grape.health = floor(1 + Megaload.wave / 3) #SHOULD BE 1 OK 
 	add_child(grape)
 	alive_grapes.append(grape)
+	$SFX/NewWaveSFX.play()
+	$"../Camera".add_trama(0.05) # shakes camera
 
 
 func _process(delta: float) -> void:
@@ -71,6 +73,7 @@ func _process(delta: float) -> void:
 			moved += 1
 			count = 0
 			$"../Speedmeter/tock".play()
+			$"../Camera".add_trama(0.5) # shakes camera
 	if position.y < moved * step_size:
 		position.y += 800 * delta
 	elif position.y > moved * step_size:
@@ -112,7 +115,6 @@ func _on_dinglesnorf_body_entered(body: Node) -> void:
 		Megaload.damage += 1
 		if body.is_in_group("grape"):
 			var sfx = randi_range(0, $GrapeSFX.get_child_count()-1) # Sorry for this lmao
-			print(sfx)
 			$GrapeSFX.get_child(sfx).play()
 		
 		if not body.is_queued_for_deletion(): #hits grape
@@ -124,6 +126,9 @@ func _on_dinglesnorf_body_entered(body: Node) -> void:
 			tween.tween_property(body.get_child(1),"scale",Vector2(i_love_coding*1,i_love_coding*1),0.05)
 			
 			if body.health <= 0:
+				if body.is_in_group("grape"):
+					var sfx = randi_range(0, $GrapeDeathSFX.get_child_count()-1) # Sorry for this lmao
+					$GrapeDeathSFX.get_child(sfx).play()
 				alive_grapes.erase(body)
 				body.queue_free()
 				if alive_grapes.is_empty():

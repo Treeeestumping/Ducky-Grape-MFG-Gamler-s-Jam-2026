@@ -9,11 +9,12 @@ bounce = 11.9
 [sub_resource type="CircleShape2D" id="CircleShape2D_uyvge"]
 radius = 16.0
 
-[node name="bumper" type="StaticBody2D" unique_id=1768522269]
+[node name="bumper" type="StaticBody2D" unique_id=1768522269 groups=["lemon"]]
 physics_material_override = SubResource("PhysicsMaterial_6me11")
 script = ExtResource("1_f5vr7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=156304881]
+z_index = 2
 texture_filter = 1
 scale = Vector2(0.375, 0.375)
 texture = ExtResource("1_7gnvu")
@@ -26,8 +27,22 @@ shape = SubResource("CircleShape2D_uyvge")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1184942849]
 shape = SubResource("CircleShape2D_uyvge")
 
-[node name="SFX" type="Node" parent="." unique_id=2087245020]
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="SFX" unique_id=36868348]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1282208093]
+z_index = 1
+position = Vector2(1, 9)
+emitting = false
+amount = 10
+texture = ExtResource("1_7gnvu")
+lifetime = 0.6
+one_shot = true
+speed_scale = 1.6400000000000001
+randomness = 0.53
+emission_shape = 1
+emission_sphere_radius = 13.66
+spread = 90.25
+gravity = Vector2(0, 75)
+scale_amount_min = 0.07
+scale_amount_max = 0.08
+color = Color(1, 1, 0, 1)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

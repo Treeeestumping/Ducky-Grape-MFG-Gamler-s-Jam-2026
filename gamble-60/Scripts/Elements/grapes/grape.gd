@@ -3,8 +3,10 @@ extends CharacterBody2D
 @export var health = 1.0
 
 var variants = ["purple", "green"]
+var current_variant
 
 func _ready() -> void:
-	$Sprite2D.play(variants.pick_random())
-	$Sprite2D.speed_scale = randi_range(100, 160) * 0.01
+	current_variant = variants.pick_random()
+	$Sprite2D.play(current_variant)
+	$Sprite2D.speed_scale =  randf_range(1, 1.6)
 	

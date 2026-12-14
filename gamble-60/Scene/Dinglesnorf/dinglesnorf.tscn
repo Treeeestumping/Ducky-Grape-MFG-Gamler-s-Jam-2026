@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c0re7ow1st04y" path="res://Scripts/Elements/Dinglesnorf/dinglesnorf.gd" id="1_6me11"]
 [ext_resource type="Script" uid="uid://kbkb7nr6uurt" path="res://Scene/Dinglesnorf/collision_shape_2d.gd" id="2_a0oj2"]
-[ext_resource type="AudioStream" uid="uid://xi33yggtw8xp" path="res://NoisesSFXs/Placeholder/iedurodrigues-duck-quack-112941.mp3" id="3_5la1m"]
-[ext_resource type="AudioStream" uid="uid://dklmrig2ke7aw" path="res://NoisesSFXs/Placeholder/DashSFX.wav" id="4_67ma2"]
+[ext_resource type="AudioStream" uid="uid://d3wcvylois0sa" path="res://NoisesSFXs/Placeholder/WalkSfx.wav" id="3_67ma2"]
+[ext_resource type="AudioStream" uid="uid://dwosq8kqfr3l2" path="res://NoisesSFXs/Placeholder/se_31zahcn9fw19xWorryBoop.wav" id="4_67ma2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_oj147"]
 friction = 0.2
@@ -20,12 +20,14 @@ atlas = SubResource("CompressedTexture2D_67ma2")
 region = Rect2(0, 1024, 128, 128)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_67ma2"]
-random_pitch = 1.0255041
+random_pitch = 1.035265
+random_volume_offset_db = 7.38
 streams_count = 1
-stream_0/stream = ExtResource("3_5la1m")
+stream_0/stream = ExtResource("3_67ma2")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_q411b"]
-random_pitch = 1.0255041
+random_pitch = 1.0293022
+random_volume_offset_db = 5.05
 streams_count = 1
 stream_0/stream = ExtResource("4_67ma2")
 
@@ -68,10 +70,13 @@ color = Color(1, 1, 1, 0.18039216)
 
 [node name="Bump" type="AudioStreamPlayer" parent="SFX" unique_id=627039529]
 stream = SubResource("AudioStreamRandomizer_67ma2")
+volume_db = -1.944
+pitch_scale = 0.48
 bus = &"SFX"
 
 [node name="Hit" type="AudioStreamPlayer" parent="SFX" unique_id=400302658]
 stream = SubResource("AudioStreamRandomizer_q411b")
+volume_db = -9.232
 bus = &"SFX"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=959208925]

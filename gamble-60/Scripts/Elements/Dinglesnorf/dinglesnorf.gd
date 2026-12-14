@@ -71,10 +71,11 @@ func _on_body_entered(body: Node) -> void:
 	tween.tween_property($Sprite2D,"scale",Vector2(i_love_coding*1.2,i_love_coding*0.8),0.05)
 	tween.tween_property($Sprite2D,"scale",Vector2(i_love_coding*1,i_love_coding*1),0.05)
 
-	if body.name == "Bumper":
-		self.linear_velocity.y += -launchy
-		$SFX/Bump.play()
+	if body.is_in_group("lemon"):
+#		self.linear_velocity.y += -launchy
+		
 		$SFX/Hit.play()
+	$SFX/Bump.play()
 
 
 
