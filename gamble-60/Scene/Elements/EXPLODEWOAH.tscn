@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dri0rme77t6wk"]
+
+[ext_resource type="Texture2D" uid="uid://blt5esnsyvjkr" path="res://Art/Placeholder/explodewoah.png" id="1_nophc"]
+[ext_resource type="Script" uid="uid://bqfbqgyo76khd" path="res://Scene/Elements/explodewoah.gd" id="1_tuuvs"]
+[ext_resource type="AudioStream" uid="uid://blxe3tpli7d2h" path="res://NoisesSFXs/Roblox Explosion.wav" id="3_j4dlx"]
+
+[sub_resource type="Animation" id="Animation_nophc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_tuuvs"]
+resource_name = "explode"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.10000001, 0.13333334, 0.16666667, 0.2, 0.23333333, 0.26666668, 0.3, 0.33333337, 0.36666667, 0.40000004, 0.43333334, 0.4666667, 0.5, 0.53333336, 0.56666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j4dlx"]
+_data = {
+&"RESET": SubResource("Animation_nophc"),
+&"explode": SubResource("Animation_tuuvs")
+}
+
+[node name="Explodewoah" type="Node2D" unique_id=959836501]
+texture_filter = 1
+script = ExtResource("1_tuuvs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=613787024]
+z_index = 1
+texture_filter = 1
+texture_repeat = 2
+scale = Vector2(1.215, 1.215)
+texture = ExtResource("1_nophc")
+hframes = 6
+vframes = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=464100015]
+libraries/ = SubResource("AnimationLibrary_j4dlx")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2024828024]
+stream = ExtResource("3_j4dlx")
+volume_db = -5.25
+bus = &"SFX"

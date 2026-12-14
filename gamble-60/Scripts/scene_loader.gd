@@ -13,6 +13,7 @@ func _ready() -> void:
 	set_process(false)
 	
 func load_scene(_scene_path: String) -> void:
+	Engine.time_scale = 1
 	scene_path = _scene_path
 	
 	var new_load_screen = loading_screen.instantiate()

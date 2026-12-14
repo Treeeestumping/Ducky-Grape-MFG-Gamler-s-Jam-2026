@@ -2,6 +2,7 @@ extends Control
 
 const THE_grape := preload("res://Scene/Elements/enemy.tscn")
 const THE_lemon := preload("res://Scene/Elements/bumper.tscn")
+const THE_splosion := preload("res://Scene/Elements/EXPLODEWOAH.tscn")
 const i_love_coding = 0.625 #grape scale base thing um yea
 
 @export var enemies: int = 0
@@ -92,8 +93,6 @@ func _process(delta: float) -> void:
 			lemon.position = get_global_mouse_position()
 			add_sibling(lemon)
 			Megaload.damage -= 10
-	if Input.is_action_just_released("place_lemon"):
-		placing_lemon = false
 	if placing_lemon:
 		$"../Selecting/Sprite2D".visible = true
 		$"../Selecting/Sprite2D".position = get_global_mouse_position()
@@ -105,6 +104,8 @@ func _process(delta: float) -> void:
 		$"../TextureButton/TextEdit".visible = false
 	if Megaload.damage >= 10:
 		$"../TextureButton/TextEdit".visible = true
+	if !Input.is_action_just_pressed("place_lemon"):
+		placing_lemon = false
 		
 
 
@@ -129,6 +130,9 @@ func _on_dinglesnorf_body_entered(body: Node) -> void:
 				if body.is_in_group("grape"):
 					var sfx = randi_range(0, $GrapeDeathSFX.get_child_count()-1) # Sorry for this lmao
 					$GrapeDeathSFX.get_child(sfx).play()
+				var splosion = THE_splosion.instantiate()
+				splosion.position = body.global_position
+				add_sibling(splosion)
 				alive_grapes.erase(body)
 				body.queue_free()
 				if alive_grapes.is_empty():

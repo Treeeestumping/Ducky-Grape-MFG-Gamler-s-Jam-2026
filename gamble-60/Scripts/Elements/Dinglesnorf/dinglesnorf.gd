@@ -55,7 +55,8 @@ func _physics_process(delta: float) -> void:
 		$Polygon2D.polygon = points
 		strength = (min(get_local_mouse_position().length() * 4, 1000) / 1000)
 		$Polygon2D.color = Color(Color.from_hsv(0.3 - 0.3 * strength,0.5,1))
-	
+	#if Megaload.draggable:
+		
 
 
 

@@ -1,4 +1,5 @@
 extends Control
+var timescale = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,19 +15,28 @@ func _process(delta: float) -> void:
 			$Settings.visible = false
 			$Panel2.visible = !$Panel2.visible
 			$VBoxContainer.visible = !$VBoxContainer.visible
-		elif $VBoxContainer.visible and $Panel2.visible:
+		elif $VBoxContainer.visible and $Panel2.visible and !$"../deddd".visible:
 			toggle_pause()
-	if Input.is_action_just_pressed("restart"):
-		reset_stage()
+	if true:
+		print(Engine.time_scale)
+	#if Input.is_action_just_pressed("restart"):
+	#	reset_stage()
 
 	
 
 func toggle_pause():
+	if !get_tree().paused:
+		timescale = Engine.time_scale
+		Engine.time_scale = 1
+	else:
+		Engine.time_scale = timescale
+	
 	get_tree().paused = !get_tree().paused
 	visible = get_tree().paused
 
 func reset_stage():
 	get_tree().paused = false
+	Engine.time_scale = 1
 	SceneLoader.load_scene(ResourceUID.id_to_text(ResourceLoader.get_resource_uid(get_tree().current_scene.scene_file_path)))
 
 func _on_resume_pressed() -> void:
