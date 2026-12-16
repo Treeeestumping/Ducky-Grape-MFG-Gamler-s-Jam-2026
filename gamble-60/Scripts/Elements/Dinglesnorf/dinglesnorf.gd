@@ -10,11 +10,15 @@ var mouse_over_hitbox = false
 var dragging = false
 var strength
 var i_love_coding
+var pulse: float = 0
+var start_scale
+const pulse_scale: float = 0.05
 
 const launchy = 100
 func _ready() -> void:
 	$CollisionShape2D.scale *= ball_scale
-	$Sprite2D.scale *= ball_scale
+	start_scale = ball_scale * $Sprite2D.scale
+	$Sprite2D.scale = start_scale
 	$Area2D/CollisionShape2D.scale *= ball_scale
 	$Polygon2D.visible = false
 	self.gravity_scale = 0
@@ -47,15 +51,21 @@ func _physics_process(delta: float) -> void:
 				print("draggingg")
 				dragging = true
 				$Polygon2D.visible = true
+				$Sprite2D.modulate = Color(0.8, 0.8, 0.8, 1.0)
 		elif !Input.is_action_pressed("click"):
 			dragging = false
+			$Sprite2D.modulate = Color(1, 1, 1, 1.0)
 		$Polygon2D.rotation = -((get_viewport().get_mouse_position() - get_global_transform_with_canvas().origin) * Vector2(1, -1)).angle() - PI / 2
 		var points: PackedVector2Array = $Polygon2D.polygon
 		points[2] = $Polygon2D.get_local_mouse_position()
 		$Polygon2D.polygon = points
 		strength = (min(get_local_mouse_position().length() * 4, 1000) / 1000)
 		$Polygon2D.color = Color(Color.from_hsv(0.3 - 0.3 * strength,0.5,1))
-	#if Megaload.draggable:
+		pulse = wrapf(pulse + 0.5 * delta, 0.0, 1.0)
+		var wave := sin(pulse * TAU)
+		$Sprite2D.scale = start_scale + Vector2( ( wave + 1 ) * pulse_scale ,  ( wave + 1 ) * pulse_scale )
+	if !Megaload.draggable:
+		$Sprite2D.scale = lerp($Sprite2D.scale, start_scale, 30 * delta)
 		
 
 

@@ -231,6 +231,7 @@ script = ExtResource("4_8sg75")
 tile_scale = 2.385
 
 [node name="green" type="TextureRect" parent="Background" unique_id=1365795254]
+visible = false
 texture_filter = 1
 texture_repeat = 2
 material = SubResource("ShaderMaterial_pvd74")
@@ -264,6 +265,7 @@ mouse_filter = 2
 script = ExtResource("5_upibm")
 
 [node name="grass" type="TextureRect" parent="ground" unique_id=79669964]
+visible = false
 texture_filter = 1
 texture_repeat = 2
 layout_mode = 0
