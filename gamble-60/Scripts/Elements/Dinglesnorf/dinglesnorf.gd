@@ -12,7 +12,7 @@ var strength
 var i_love_coding
 var pulse: float = 0
 var start_scale
-const pulse_scale: float = 0.05
+var pulse_scale: float = 0.05
 
 const launchy = 100
 func _ready() -> void:
@@ -35,6 +35,11 @@ func _physics_process(delta: float) -> void:
 	if show_velocity == true:
 		print("anglular: " + str(angle_velocity))
 		print("linear" + str(velocity))
+	if mouse_over_hitbox and Megaload.draggable:
+		pulse_scale = lerp(pulse_scale, 0.1, 25 * delta)
+		$Sprite2D.modulate = lerp($Sprite2D.modulate, Color(0.8, 0.8, 0.8, 0.95), 25 * delta)
+	elif !mouse_over_hitbox and Megaload.draggable:
+		pulse_scale = lerp(pulse_scale, 0.05, 25 * delta)
 	if Input.is_action_just_pressed("click"):
 		print(get_local_mouse_position())
 	if Megaload.draggable:
@@ -47,14 +52,14 @@ func _physics_process(delta: float) -> void:
 					self.gravity_scale = gravity
 					
 		if Input.is_action_pressed("click"):
+			$Sprite2D.modulate = lerp($Sprite2D.modulate, Color(0.7, 0.7, 0.7, 1.0), 25 * delta)
 			if Input.is_action_just_pressed("click") and mouse_over_hitbox:
 				print("draggingg")
 				dragging = true
 				$Polygon2D.visible = true
-				$Sprite2D.modulate = Color(0.8, 0.8, 0.8, 1.0)
 		elif !Input.is_action_pressed("click"):
 			dragging = false
-			$Sprite2D.modulate = Color(1, 1, 1, 1.0)
+			$Sprite2D.modulate = lerp($Sprite2D.modulate, Color(1, 1, 1, 1.0), 25 * delta)
 		$Polygon2D.rotation = -((get_viewport().get_mouse_position() - get_global_transform_with_canvas().origin) * Vector2(1, -1)).angle() - PI / 2
 		var points: PackedVector2Array = $Polygon2D.polygon
 		points[2] = $Polygon2D.get_local_mouse_position()
@@ -66,6 +71,7 @@ func _physics_process(delta: float) -> void:
 		$Sprite2D.scale = start_scale + Vector2( ( wave + 1 ) * pulse_scale ,  ( wave + 1 ) * pulse_scale )
 	if !Megaload.draggable:
 		$Sprite2D.scale = lerp($Sprite2D.scale, start_scale, 30 * delta)
+		$Sprite2D.modulate = lerp($Sprite2D.modulate, Color(1, 1, 1, 1), 25 * delta)
 		
 
 

@@ -202,7 +202,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 script = ExtResource("2_ogvul")
-background = 0
+background = 2
 
 [node name="stars" type="TextureRect" parent="Background" unique_id=1954849620]
 visible = false
