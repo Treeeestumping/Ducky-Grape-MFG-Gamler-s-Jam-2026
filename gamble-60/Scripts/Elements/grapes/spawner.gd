@@ -74,7 +74,7 @@ func _process(delta: float) -> void:
 			moved += 1
 			count = 0
 			$"../Speedmeter/tock".play()
-			$"../Camera".add_trama(0.5) # shakes camera
+			$"../Camera".add_trama(0.45) # shakes camera
 	if position.y < moved * step_size:
 		position.y += 800 * delta
 	elif position.y > moved * step_size:

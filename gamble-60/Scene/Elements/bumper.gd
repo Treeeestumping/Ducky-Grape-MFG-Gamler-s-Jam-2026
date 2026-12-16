@@ -16,5 +16,6 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		tween.tween_property($Sprite2D,"scale",Vector2(i_love_coding*1.2,i_love_coding*0.8),0.05)
 		tween.tween_property($Sprite2D,"scale",Vector2(i_love_coding*1,i_love_coding*1),0.05)
 		$CPUParticles2D.emitting = true
+		
 		if health <= 0:
 			self.queue_free()

@@ -562,6 +562,7 @@ visible = false
 
 [node name="deddd" type="Control" parent="." unique_id=752176115]
 process_mode = 3
+visible = false
 z_index = 2
 layout_mode = 3
 anchors_preset = 0
