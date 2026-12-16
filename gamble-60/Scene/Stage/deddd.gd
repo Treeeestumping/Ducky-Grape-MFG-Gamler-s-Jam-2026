@@ -7,7 +7,7 @@ func _ready() -> void:
 
 
 func _on_button_pressed() -> void:
-	get_tree().paused = false
+	set_process(false)
 	SceneLoader.load_scene("uid://cw2q470d7ybpw")
 
 func _process(delta: float) -> void:
@@ -16,5 +16,5 @@ func _process(delta: float) -> void:
 
 
 func _on_exit_to_title_pressed() -> void:
-	get_tree().paused = false
+	set_process(false)
 	SceneLoader.load_scene("uid://b0mx0mx5ksayp")

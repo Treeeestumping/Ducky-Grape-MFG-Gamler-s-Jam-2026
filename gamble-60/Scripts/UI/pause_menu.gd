@@ -17,8 +17,6 @@ func _process(delta: float) -> void:
 			$VBoxContainer.visible = !$VBoxContainer.visible
 		elif $VBoxContainer.visible and $Panel2.visible and !$"../deddd".visible:
 			toggle_pause()
-	if true:
-		print(Engine.time_scale)
 	#if Input.is_action_just_pressed("restart"):
 	#	reset_stage()
 

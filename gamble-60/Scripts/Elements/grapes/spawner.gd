@@ -81,8 +81,6 @@ func _process(delta: float) -> void:
 		position.y = moved * step_size
 	if count <= 11:
 		needle.rotation = lerp_angle(needle.rotation, deg_to_rad(-120 + count * (255 / 11)), 30 * delta)
-	if position.y >= 320:
-		kill()
 	if Input.is_action_pressed("place_lemon") and (Megaload.damage >= 10):
 		#THE_lemon.instantiate()
 		placing_lemon = true
@@ -106,7 +104,13 @@ func _process(delta: float) -> void:
 		$"../TextureButton/TextEdit".visible = true
 	if !Input.is_action_just_pressed("place_lemon"):
 		placing_lemon = false
-		
+	for child in alive_grapes:
+		if child is CharacterBody2D:
+			if child.global_position.y >= 530:
+				kill()
+	#print(global_position.y)
+	#if (global_position).y >= 300:
+	#	kill()
 
 
 

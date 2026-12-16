@@ -421,7 +421,7 @@ script = ExtResource("11_bp5p2")
 enemies = 17
 row_spacing = 90.0
 enemy_width = 64.0
-interval = 0.5
+interval = 0.115
 health = 2.0
 min_enemies = 5
 max_enemies = 12
@@ -656,3 +656,4 @@ metadata/_edit_lock_ = true
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Dinglesnorf" to="spawner" method="_on_dinglesnorf_body_entered"]
 [connection signal="pressed" from="deddd/Restart" to="deddd" method="_on_button_pressed"]
+[connection signal="pressed" from="deddd/Exit to title" to="deddd" method="_on_exit_to_title_pressed"]
