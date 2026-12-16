@@ -72,7 +72,7 @@ func _physics_process(delta: float) -> void:
 	if !Megaload.draggable:
 		$Sprite2D.scale = lerp($Sprite2D.scale, start_scale, 30 * delta)
 		$Sprite2D.modulate = lerp($Sprite2D.modulate, Color(1, 1, 1, 1), 25 * delta)
-		
+	$CPUParticles2D.color = Color(1,1,1,(linear_velocity.length()/5000) )
 
 
 
