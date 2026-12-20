@@ -2,24 +2,15 @@
 
 [ext_resource type="FontFile" uid="uid://dmyf573soj10t" path="res://Art/Technical/Fonts/SourGummy-VariableFont_wdth,wght.ttf" id="1_a2l70"]
 [ext_resource type="StyleBox" uid="uid://c5rst6qdgnk7t" path="res://Art/Technical/Styles/Styleboxes/button.tres" id="2_k4gis"]
+[ext_resource type="StyleBox" uid="uid://daxfy3pvkowkn" path="res://Art/Technical/Styles/Styleboxes/button_hover.tres" id="2_te5cn"]
 [ext_resource type="StyleBox" uid="uid://jsdf7stelmk4" path="res://Art/Technical/Styles/Styleboxes/style_box_flat.tres" id="2_ua62y"]
 [ext_resource type="FontFile" uid="uid://uni7733r5tyt" path="res://Art/Technical/Fonts/SourGummy-Italic-VariableFont_wdth,wght.ttf" id="3_k4gis"]
 [ext_resource type="Texture2D" uid="uid://c4xpg0k3w0ujg" path="res://Art/Placeholder/32BITPLACEHOLDER_4.png" id="3_vr6ly"]
+[ext_resource type="StyleBox" uid="uid://cqcgskl411q3" path="res://Art/Technical/Styles/Styleboxes/button_pressed.tres" id="4_4qiqt"]
+[ext_resource type="Texture2D" uid="uid://bj2hs25xh71on" path="res://Art/Placeholder/arrow-1.png" id="7_4qiqt"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vr6ly"]
-bg_color = Color(0.83522415, 0.49759716, 1.92523e-07, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ua62y"]
-bg_color = Color(0.59245044, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g60ww"]
+bg_color = Color(0.49035197, 0, 0, 1)
 border_width_left = 8
 border_width_top = 8
 border_width_right = 8
@@ -95,9 +86,10 @@ Button/colors/font_outline_color = Color(0, 0, 0, 1)
 Button/constants/outline_size = 16
 Button/font_sizes/font_size = 40
 Button/fonts/font = ExtResource("1_a2l70")
-Button/styles/hover = SubResource("StyleBoxFlat_vr6ly")
+Button/styles/hover = ExtResource("2_te5cn")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_g60ww")
 Button/styles/normal = ExtResource("2_k4gis")
-Button/styles/pressed = SubResource("StyleBoxFlat_ua62y")
+Button/styles/pressed = ExtResource("4_4qiqt")
 HSlider/icons/grabber = ExtResource("3_vr6ly")
 HSlider/icons/grabber_highlight = ExtResource("3_vr6ly")
 Label/colors/font_color = Color(1, 1, 1, 1)
@@ -106,5 +98,9 @@ Label/constants/outline_size = 16
 Label/font_sizes/font_size = 40
 Label/fonts/font = ExtResource("3_k4gis")
 Label/styles/focus = null
+OptionButton/constants/arrow_margin = 14
+OptionButton/fonts/font = ExtResource("1_a2l70")
+OptionButton/icons/arrow = ExtResource("7_4qiqt")
+OptionButton/styles/hover_pressed = null
 Panel/fonts/font = SubResource("FontFile_q03ll")
 Panel/styles/panel = ExtResource("2_ua62y")

@@ -26,6 +26,9 @@ var placing_lemon = false
 #var ticker_rot = 135
 
 func _ready() -> void:
+	var lemon := $"../TextureButton"
+	lemon.button_down.connect(func(): Input.action_press("place_lemon"))
+	lemon.button_up.connect(func(): Input.action_release("place_lemon"))
 	needle = $"../Speedmeter/needle"
 	needle.rotation = deg_to_rad(ticker_rot)
 	Megaload.wave = 0
@@ -81,12 +84,12 @@ func _process(delta: float) -> void:
 		position.y = moved * step_size
 	if count <= 11:
 		needle.rotation = lerp_angle(needle.rotation, deg_to_rad(-120 + count * (255 / 11)), 30 * delta)
-	if Input.is_action_pressed("place_lemon") and (Megaload.damage >= 10):
+	if ( Input.is_action_pressed("place_lemon") ) and ( Megaload.damage >= 10 ):
 		#THE_lemon.instantiate()
 		placing_lemon = true
 		$"../Selecting".visible = true
 		Engine.time_scale = 0.1
-		if Input.is_action_just_pressed("click"):
+		if Input.is_action_just_pressed("click") and !Input.is_action_just_pressed("place_lemon"):
 			var lemon = THE_lemon.instantiate()
 			lemon.position = get_global_mouse_position()
 			add_sibling(lemon)

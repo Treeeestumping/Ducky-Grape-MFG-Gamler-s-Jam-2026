@@ -488,39 +488,6 @@ bus = &"SFX"
 stream = SubResource("AudioStreamRandomizer_vqb1p")
 bus = &"SFX"
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=993259622]
-texture_filter = 1
-texture_repeat = 2
-offset_left = 24.0
-offset_top = 419.99997
-offset_right = 152.0
-offset_bottom = 548.0
-scale = Vector2(1.7599996, 1.7599996)
-texture_normal = ExtResource("13_u243b")
-
-[node name="TextEdit" type="TextEdit" parent="TextureButton" unique_id=45178441]
-texture_filter = 1
-texture_repeat = 2
-layout_mode = 0
-offset_left = 9.09091
-offset_top = -24.999989
-offset_right = 123.29547
-offset_bottom = -2.272709
-theme_override_fonts/font = ExtResource("14_v7vlm")
-theme_override_font_sizes/font_size = 8
-
-[node name="Label" type="Label" parent="TextureButton/TextEdit" unique_id=163024149]
-texture_filter = 1
-texture_repeat = 2
-layout_mode = 0
-offset_right = 113.63638
-offset_bottom = 23.0
-theme_override_fonts/font = ExtResource("15_v7vlm")
-theme_override_font_sizes/font_size = 14
-text = "Place Lemon (e)"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Speedmeter" parent="." unique_id=455537184 instance=ExtResource("12_u1xmw")]
 offset_left = 1011.0
 offset_top = 528.0
@@ -556,6 +523,40 @@ texture = ExtResource("18_q411b")
 texture_filter = 1
 texture_repeat = 2
 metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=993259622]
+texture_filter = 1
+texture_repeat = 2
+offset_left = 24.0
+offset_top = 419.99997
+offset_right = 152.0
+offset_bottom = 548.0
+scale = Vector2(1.7599996, 1.7599996)
+mouse_filter = 1
+texture_normal = ExtResource("13_u243b")
+
+[node name="TextEdit" type="TextEdit" parent="TextureButton" unique_id=45178441]
+texture_filter = 1
+texture_repeat = 2
+layout_mode = 0
+offset_left = 9.09091
+offset_top = -24.999989
+offset_right = 123.29547
+offset_bottom = -2.272709
+theme_override_fonts/font = ExtResource("14_v7vlm")
+theme_override_font_sizes/font_size = 8
+
+[node name="Label" type="Label" parent="TextureButton/TextEdit" unique_id=163024149]
+texture_filter = 1
+texture_repeat = 2
+layout_mode = 0
+offset_right = 113.63638
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("15_v7vlm")
+theme_override_font_sizes/font_size = 14
+text = "Place Lemon (e)"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Pause_Menu" parent="." unique_id=1999322314 instance=ExtResource("9_4cqff")]
 visible = false

@@ -53,3 +53,7 @@ func _on_music_adjust_value_changed(value: float) -> void:
 	if user_prefs:
 		user_prefs.music_audio_level = value
 		user_prefs.save()
+
+
+func _on_input_item_selected(index: int) -> void:
+	Megaload.input_mode = index

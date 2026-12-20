@@ -30,9 +30,9 @@ theme = ExtResource("1_jdbrq")
 [node name="Fullscreen" type="Label" parent="Panel" unique_id=1607877983]
 layout_mode = 0
 offset_left = 32.0
-offset_top = 320.0
+offset_top = 304.0
 offset_right = 232.0
-offset_bottom = 372.0
+offset_bottom = 356.0
 text = "Fullscreen:"
 
 [node name="Fullscreen" type="Button" parent="Panel/Fullscreen" unique_id=1472126074]
@@ -50,13 +50,46 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Switc lol"
 
+[node name="Input" type="Label" parent="Panel" unique_id=890599631]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 392.0
+offset_right = 232.0
+offset_bottom = 444.0
+text = "Input:"
+
+[node name="input" type="OptionButton" parent="Panel/Input" unique_id=1611634514]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 36.0
+offset_top = -34.0
+offset_right = 308.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_jdbrq")
+alignment = 1
+selected = 0
+item_count = 3
+popup/item_0/text = "M / K"
+popup/item_0/id = 0
+popup/item_1/text = "Controller"
+popup/item_1/id = 1
+popup/item_2/text = "Touch"
+popup/item_2/id = 2
+
 [node name="Title" type="Label" parent="Panel" unique_id=992031155]
 layout_mode = 0
-offset_left = 144.0
-offset_top = 24.0
-offset_right = 344.0
-offset_bottom = 76.0
+offset_left = 128.0
+offset_top = 16.0
+offset_right = 328.0
+offset_bottom = 68.0
 text = "Settings"
+horizontal_alignment = 1
 
 [node name="Back" type="Button" parent="Panel" unique_id=1413475009]
 layout_mode = 1
@@ -66,9 +99,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -136.0
-offset_top = 140.0
+offset_top = 188.0
 offset_right = 136.0
-offset_bottom = 212.0
+offset_bottom = 260.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Back"
@@ -76,9 +109,9 @@ text = "Back"
 [node name="Sound" type="Panel" parent="Panel" unique_id=1938855338]
 layout_mode = 0
 offset_left = 24.0
-offset_top = 88.0
+offset_top = 72.0
 offset_right = 440.0
-offset_bottom = 296.0
+offset_bottom = 280.0
 
 [node name="SfxText" type="Label" parent="Panel/Sound" unique_id=1471755178]
 layout_mode = 0
@@ -121,6 +154,7 @@ value = 0.8
 tick_count = 1
 
 [connection signal="pressed" from="Panel/Fullscreen/Fullscreen" to="." method="_on_fullscreen_pressed"]
+[connection signal="item_selected" from="Panel/Input/input" to="." method="_on_input_item_selected"]
 [connection signal="pressed" from="Panel/Back" to="." method="_on_back_pressed"]
 [connection signal="value_changed" from="Panel/Sound/SFX_Adjust" to="." method="_on_sfx_adjust_value_changed"]
 [connection signal="value_changed" from="Panel/Sound/SFX_Adjust" to="Panel/Sound/SFX_Adjust" method="_on_value_changed"]
